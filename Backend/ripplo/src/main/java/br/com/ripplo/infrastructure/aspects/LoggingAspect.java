@@ -1,7 +1,6 @@
 package br.com.ripplo.infrastructure.aspects;
 
 import br.com.ripplo.infrastructure.annotations.LogExecution;
-import br.com.transaction.annotations.LogExecution;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
