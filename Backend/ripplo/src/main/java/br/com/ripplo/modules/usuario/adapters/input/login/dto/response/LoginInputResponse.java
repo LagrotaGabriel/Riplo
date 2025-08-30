@@ -1,4 +1,10 @@
 package br.com.ripplo.modules.usuario.adapters.input.login.dto.response;
 
-public record LoginInputResponse() {
+import java.util.Date;
+
+public record LoginInputResponse(
+        Date dataHoraLogin,
+        Date dataHoraFimSessao,
+        String tokenJwt
+) {
 }
