@@ -1,11 +1,10 @@
 package br.com.ripplo.modules.usuario.adapters.output.entity;
 
-import br.com.ripplo.modules.usuario.domain.models.PreferenciasUsuario;
+import br.com.ripplo.modules.ativacaocadastro.adapters.output.entity.AtivacaoCadastroEntity;
+import br.com.ripplo.modules.conquista.adapters.output.entity.ConquistaEntity;
+import br.com.ripplo.modules.metadiaria.adapters.output.entity.MetaDiariaEntity;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 import org.hibernate.annotations.Comment;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -19,6 +18,7 @@ import java.util.UUID;
 @Setter
 @ToString
 @NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "tb_riplo_usuario")
 public class UsuarioEntity {
 
@@ -53,12 +53,29 @@ public class UsuarioEntity {
     @Column(name = "int_idade_usr", nullable = false)
     private Integer idade;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "cod_preferencias_usr", nullable = false)
+    private PreferenciasUsuarioEntity preferencias;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "cod_ativacaocadastro_usr", nullable = false)
+    private AtivacaoCadastroEntity ativacaoCadastro;
+
     @JoinTable(
-            name = "tb_riplo_usuario_preferencias",
+            name = "tb_riplo_usuario_metasdiarias",
             joinColumns = @JoinColumn(name = "cod_usuario_usr"),
-            inverseJoinColumns = @JoinColumn(name = "cod_preferencias_pfr")
+            inverseJoinColumns = @JoinColumn(name = "cod_metadiaria_mtd")
     )
-    @Comment("Preferências do usuário")
+    @Comment("Metas diárias do usuário")
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<PreferenciasUsuario> preferencias = new ArrayList<>();
+    private List<MetaDiariaEntity> metasDiarias = new ArrayList<>();
+
+    @JoinTable(
+            name = "tb_riplo_usuario_conquistas",
+            joinColumns = @JoinColumn(name = "cod_usuario_usr"),
+            inverseJoinColumns = @JoinColumn(name = "cod_conquistas_cnq")
+    )
+    @Comment("Conquistas do usuário")
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ConquistaEntity> conquistas = new ArrayList<>();
 }
