@@ -9,8 +9,8 @@ CREATE TABLE tb_riplo_usuario (
     int_idade_usr INTEGER NOT NULL,
     cod_preferencias_usr UUID NOT NULL,
     cod_ativacaocadastro_usr UUID NOT NULL,
-    CONSTRAINT fk_preferencias FOREIGN KEY (cod_preferencias_usr) REFERENCES tb_riplo_preferenciasusuario (cod_preferencias_usr),
-    CONSTRAINT fk_ativacaocadastro FOREIGN KEY (cod_ativacaocadastro_usr) REFERENCES tb_riplo_ativacaocadastro (cod_ativacaocadastro_usr)
+    CONSTRAINT fk_preferencias FOREIGN KEY (cod_preferencias_usr) REFERENCES tb_riplo_preferenciasusuario (cod_preferencias_pfu),
+    CONSTRAINT fk_ativacaocadastro FOREIGN KEY (cod_ativacaocadastro_usr) REFERENCES tb_riplo_ativacaocadastro (cod_ativacaocadastro_atc)
 );
 
 CREATE TABLE tb_riplo_usuario_metasdiarias (
@@ -26,5 +26,5 @@ CREATE TABLE tb_riplo_usuario_conquistas (
     cod_conquistas_cnq UUID NOT NULL,
     PRIMARY KEY (cod_usuario_usr, cod_conquistas_cnq),
     CONSTRAINT fk_usuario_conquistas FOREIGN KEY (cod_usuario_usr) REFERENCES tb_riplo_usuario (cod_usuario_usr) ON DELETE CASCADE,
-    CONSTRAINT fk_conquistas_usuario FOREIGN KEY (cod_conquistas_cnq) REFERENCES tb_riplo_conquista (cod_conquistas_cnq) ON DELETE CASCADE
+    CONSTRAINT fk_conquistas_usuario FOREIGN KEY (cod_conquistas_cnq) REFERENCES tb_riplo_conquista (cod_conquista_cnq) ON DELETE CASCADE
 );
