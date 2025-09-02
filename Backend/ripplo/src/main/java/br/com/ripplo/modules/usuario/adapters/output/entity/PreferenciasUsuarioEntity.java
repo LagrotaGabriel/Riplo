@@ -15,7 +15,7 @@ import java.util.UUID;
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "tb_riplo_usuario")
+@Table(name = "tb_riplo_preferenciasusuario")
 public class PreferenciasUsuarioEntity {
 
     @Id
