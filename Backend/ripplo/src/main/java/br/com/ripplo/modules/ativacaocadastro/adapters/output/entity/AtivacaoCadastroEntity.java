@@ -40,5 +40,5 @@ public class AtivacaoCadastroEntity {
     )
     @Comment("Códigos de ativação associados à ativação de cadastro")
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<CodigoAtivacaoEntity> conquistas = new ArrayList<>();
+    private List<CodigoAtivacaoEntity> codigosAtivacao = new ArrayList<>();
 }
