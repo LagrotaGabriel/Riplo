@@ -48,13 +48,24 @@ public class Usuario {
         this.conquistas = conquistas;
     }
 
-    public void populaNovoUsuario() {
+    public void popularNovoUsuario() {
 
         this.dataHoraCadastro = LocalDateTime.now();
         this.setSenha(new BCryptPasswordEncoder().encode(this.senha));
 
         this.ativacaoCadastro = new AtivacaoCadastro();
-        this.ativacaoCadastro.populaNovaAtivacaoCadastro();
+        this.ativacaoCadastro.popularNovaAtivacaoCadastro();
+    }
+
+    public Integer obtemUltimoCodigoDeAtivacaoAtivo() {
+
+        if (this.ativacaoCadastro == null) {
+            AtivacaoCadastro novaAtivacaoCadastro = new AtivacaoCadastro();
+            novaAtivacaoCadastro.popularNovaAtivacaoCadastro();
+            this.ativacaoCadastro = novaAtivacaoCadastro;
+        }
+
+        return this.ativacaoCadastro.obtemUltimoCodigoDeAtivacaoAtivo();
     }
 
     public UUID getId() {

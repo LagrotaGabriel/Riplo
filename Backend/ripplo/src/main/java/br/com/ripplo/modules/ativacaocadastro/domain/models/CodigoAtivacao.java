@@ -11,6 +11,9 @@ public class CodigoAtivacao {
     private Integer codigoAtivacao;
 
     public CodigoAtivacao() {
+    }
+
+    public void popularObjeto() {
         this.dataHoraEmissao = LocalDateTime.now();
         this.dataHoraExpiracao = this.dataHoraEmissao.plusHours(1);
         this.codigoAtivacao = (int) (Math.random() * 9000) + 1000;
