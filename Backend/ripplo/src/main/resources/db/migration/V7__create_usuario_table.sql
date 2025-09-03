@@ -5,9 +5,9 @@ CREATE TABLE tb_riplo_usuario (
     str_nome_usr VARCHAR(60) NOT NULL,
     str_email_usr VARCHAR(60) UNIQUE,
     str_senha_usr VARCHAR(60) NOT NULL,
-    dbl_peso_usr DOUBLE PRECISION NOT NULL,
-    int_idade_usr INTEGER NOT NULL,
-    cod_preferencias_usr UUID NOT NULL,
+    dbl_peso_usr DOUBLE PRECISION,
+    int_idade_usr INTEGER,
+    cod_preferencias_usr UUID,
     cod_ativacaocadastro_usr UUID NOT NULL,
     CONSTRAINT fk_preferencias FOREIGN KEY (cod_preferencias_usr) REFERENCES tb_riplo_preferenciasusuario (cod_preferencias_pfu),
     CONSTRAINT fk_ativacaocadastro FOREIGN KEY (cod_ativacaocadastro_usr) REFERENCES tb_riplo_ativacaocadastro (cod_ativacaocadastro_atc)

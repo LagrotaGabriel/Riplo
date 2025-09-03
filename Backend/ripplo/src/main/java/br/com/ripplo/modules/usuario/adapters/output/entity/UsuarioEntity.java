@@ -43,21 +43,21 @@ public class UsuarioEntity {
 
     @Comment("Senha do usuário")
     @Column(name = "str_senha_usr", length = 60, nullable = false)
-    private String password;
+    private String senha;
 
     @Comment("Peso do usuário")
-    @Column(name = "dbl_peso_usr", nullable = false)
+    @Column(name = "dbl_peso_usr")
     private Double peso;
 
     @Comment("Idade do usuário")
-    @Column(name = "int_idade_usr", nullable = false)
+    @Column(name = "int_idade_usr")
     private Integer idade;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "cod_preferencias_usr", nullable = false)
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @JoinColumn(name = "cod_preferencias_usr")
     private PreferenciasUsuarioEntity preferencias;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @JoinColumn(name = "cod_ativacaocadastro_usr", nullable = false)
     private AtivacaoCadastroEntity ativacaoCadastro;
 
