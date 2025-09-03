@@ -1,0 +1,11 @@
+package br.com.ripplo.ports.usuario.output;
+
+import br.com.ripplo.adapters.usuario.output.entity.UsuarioEntity;
+import br.com.ripplo.domain.usuario.models.Usuario;
+
+public interface UsuarioRepositoryOutputPort {
+
+    UsuarioEntity save(Usuario usuario);
+
+    Boolean existsByEmail(String email);
+}

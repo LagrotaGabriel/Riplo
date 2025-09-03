@@ -1,8 +1,8 @@
 package br.com.ripplo.infrastructure.security.user.services;
 
 import br.com.ripplo.infrastructure.security.user.models.LoginUser;
-import br.com.ripplo.modules.usuario.adapters.output.entity.UsuarioEntity;
-import br.com.ripplo.modules.usuario.adapters.output.repository.jpa.UsuarioJpaRepository;
+import br.com.ripplo.adapters.usuario.output.entity.UsuarioEntity;
+import br.com.ripplo.adapters.usuario.output.repository.jpa.UsuarioJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

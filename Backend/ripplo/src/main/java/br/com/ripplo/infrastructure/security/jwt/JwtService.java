@@ -1,7 +1,7 @@
 package br.com.ripplo.infrastructure.security.jwt;
 
-import br.com.ripplo.modules.usuario.adapters.input.login.dto.request.LoginInputRequest;
-import br.com.ripplo.modules.usuario.adapters.input.login.dto.response.LoginInputResponse;
+import br.com.ripplo.adapters.usuario.input.login.dto.request.LoginInputRequest;
+import br.com.ripplo.adapters.usuario.input.login.dto.response.LoginInputResponse;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
