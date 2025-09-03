@@ -1,6 +1,7 @@
 package br.com.ripplo.modules.usuario.domain.usecases.impl;
 
 import br.com.ripplo.infrastructure.annotations.LogExecution;
+import br.com.ripplo.modules.email.services.EmailService;
 import br.com.ripplo.modules.usuario.adapters.input.cadastro.dto.request.CadastroUsuarioInputRequest;
 import br.com.ripplo.modules.usuario.adapters.input.cadastro.dto.response.CadastroUsuarioInputResponse;
 import br.com.ripplo.modules.usuario.adapters.output.entity.UsuarioEntity;
@@ -15,11 +16,15 @@ public class UsuarioUseCaseImpl implements UsuarioUseCase {
 
     private final UsuarioRepositoryOutputPort usuarioRepositoryOutputPort;
     private final UsuarioMapper usuarioMapper;
+    private final EmailService emailService;
 
     public UsuarioUseCaseImpl(UsuarioRepositoryOutputPort usuarioRepositoryOutputPort,
-                              UsuarioMapper usuarioMapper) {
+                              UsuarioMapper usuarioMapper,
+                              EmailService emailService) {
+
         this.usuarioRepositoryOutputPort = usuarioRepositoryOutputPort;
         this.usuarioMapper = usuarioMapper;
+        this.emailService = emailService;
     }
 
     @Override
@@ -27,16 +32,18 @@ public class UsuarioUseCaseImpl implements UsuarioUseCase {
     public CadastroUsuarioInputResponse cadastrarUsuario(CadastroUsuarioInputRequest request) {
 
         if (usuarioRepositoryOutputPort.existsByEmail(request.email())) {
-            // TODO LANÇAR CUSTOM EXCEPTION
+            // TODO LANÇAR CUSTOM EXCEPTION. LANÇAR LOG
             throw new IllegalArgumentException("Já existe um usuário cadastrado com esse e-mail.");
         }
 
         Usuario usuario = usuarioMapper.toDomainFromCadastroUsuarioInputRequest(request);
-        usuario.populaNovoUsuario();
+        usuario.popularNovoUsuario();
+
+        Integer ultimoCodigoDeAtivacaoAtivo = usuario.obtemUltimoCodigoDeAtivacaoAtivo();
 
         UsuarioEntity usuarioPersistido = usuarioRepositoryOutputPort.save(usuario);
 
-        // TODO ENVIA E-MAIL ASSINCRONO
+        emailService.enviarEmailAtivacaoConta(usuario.getNome(), usuario.getEmail(), ultimoCodigoDeAtivacaoAtivo);
 
         return usuarioMapper.toCadastroUsuarioInputResponseFromEntity(usuarioPersistido);
     }
