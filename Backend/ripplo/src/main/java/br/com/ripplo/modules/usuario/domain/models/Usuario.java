@@ -1,4 +1,147 @@
 package br.com.ripplo.modules.usuario.domain.models;
 
+import br.com.ripplo.modules.ativacaocadastro.domain.models.AtivacaoCadastro;
+import br.com.ripplo.modules.conquista.domain.models.Conquista;
+import br.com.ripplo.modules.metadiaria.domain.models.MetaDiaria;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
+
 public class Usuario {
+
+    private UUID id;
+    private LocalDateTime dataHoraCadastro;
+    private String nome;
+    private String email;
+    private String senha;
+    private Double peso;
+    private Integer idade;
+    private PreferenciasUsuario preferencias;
+    private AtivacaoCadastro ativacaoCadastro;
+    private List<MetaDiaria> metasDiarias;
+    private List<Conquista> conquistas;
+
+    public Usuario(UUID id,
+                   LocalDateTime dataHoraCadastro,
+                   String nome,
+                   String email,
+                   String senha,
+                   Double peso,
+                   Integer idade,
+                   PreferenciasUsuario preferencias,
+                   AtivacaoCadastro ativacaoCadastro,
+                   List<MetaDiaria> metasDiarias,
+                   List<Conquista> conquistas) {
+
+        this.id = id;
+        this.dataHoraCadastro = dataHoraCadastro;
+        this.nome = nome;
+        this.email = email;
+        this.senha = senha;
+        this.peso = peso;
+        this.idade = idade;
+        this.preferencias = preferencias;
+        this.ativacaoCadastro = ativacaoCadastro;
+        this.metasDiarias = metasDiarias;
+        this.conquistas = conquistas;
+    }
+
+    public void populaNovoUsuario() {
+
+        this.dataHoraCadastro = LocalDateTime.now();
+        this.setSenha(new BCryptPasswordEncoder().encode(this.senha));
+
+        this.ativacaoCadastro = new AtivacaoCadastro();
+        this.ativacaoCadastro.populaNovaAtivacaoCadastro();
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public LocalDateTime getDataHoraCadastro() {
+        return dataHoraCadastro;
+    }
+
+    public void setDataHoraCadastro(LocalDateTime dataHoraCadastro) {
+        this.dataHoraCadastro = dataHoraCadastro;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
+    }
+
+    public Double getPeso() {
+        return peso;
+    }
+
+    public void setPeso(Double peso) {
+        this.peso = peso;
+    }
+
+    public Integer getIdade() {
+        return idade;
+    }
+
+    public void setIdade(Integer idade) {
+        this.idade = idade;
+    }
+
+    public PreferenciasUsuario getPreferencias() {
+        return preferencias;
+    }
+
+    public void setPreferencias(PreferenciasUsuario preferencias) {
+        this.preferencias = preferencias;
+    }
+
+    public AtivacaoCadastro getAtivacaoCadastro() {
+        return ativacaoCadastro;
+    }
+
+    public void setAtivacaoCadastro(AtivacaoCadastro ativacaoCadastro) {
+        this.ativacaoCadastro = ativacaoCadastro;
+    }
+
+    public List<MetaDiaria> getMetasDiarias() {
+        return metasDiarias;
+    }
+
+    public void setMetasDiarias(List<MetaDiaria> metasDiarias) {
+        this.metasDiarias = metasDiarias;
+    }
+
+    public List<Conquista> getConquistas() {
+        return conquistas;
+    }
+
+    public void setConquistas(List<Conquista> conquistas) {
+        this.conquistas = conquistas;
+    }
 }
