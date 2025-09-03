@@ -1,8 +1,8 @@
-package br.com.ripplo.modules.ativacaocadastro.adapters.output.entity.mapper.impl;
+package br.com.ripplo.modules.usuario.adapters.output.entity.mapper.impl;
 
-import br.com.ripplo.modules.ativacaocadastro.adapters.output.entity.CodigoAtivacaoEntity;
-import br.com.ripplo.modules.ativacaocadastro.adapters.output.entity.mapper.CodigoAtivacaoMapper;
-import br.com.ripplo.modules.ativacaocadastro.domain.models.CodigoAtivacao;
+import br.com.ripplo.modules.usuario.adapters.output.entity.CodigoAtivacaoEntity;
+import br.com.ripplo.modules.usuario.adapters.output.entity.mapper.CodigoAtivacaoMapper;
+import br.com.ripplo.modules.usuario.domain.models.CodigoAtivacao;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;

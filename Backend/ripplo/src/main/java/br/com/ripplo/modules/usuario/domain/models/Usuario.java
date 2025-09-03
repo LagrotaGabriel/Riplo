@@ -1,6 +1,5 @@
 package br.com.ripplo.modules.usuario.domain.models;
 
-import br.com.ripplo.modules.ativacaocadastro.domain.models.AtivacaoCadastro;
 import br.com.ripplo.modules.conquista.domain.models.Conquista;
 import br.com.ripplo.modules.metadiaria.domain.models.MetaDiaria;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;

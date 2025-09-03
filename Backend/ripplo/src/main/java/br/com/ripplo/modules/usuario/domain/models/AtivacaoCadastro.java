@@ -1,4 +1,4 @@
-package br.com.ripplo.modules.ativacaocadastro.domain.models;
+package br.com.ripplo.modules.usuario.domain.models;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;

@@ -1,6 +1,5 @@
 package br.com.ripplo.modules.usuario.adapters.output.entity;
 
-import br.com.ripplo.modules.ativacaocadastro.adapters.output.entity.AtivacaoCadastroEntity;
 import br.com.ripplo.modules.conquista.adapters.output.entity.ConquistaEntity;
 import br.com.ripplo.modules.metadiaria.adapters.output.entity.MetaDiariaEntity;
 import jakarta.persistence.*;

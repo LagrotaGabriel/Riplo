@@ -1,6 +1,6 @@
 package br.com.ripplo.modules.usuario.adapters.output.entity.mapper.impl;
 
-import br.com.ripplo.modules.ativacaocadastro.adapters.output.entity.mapper.AtivacaoCadastroMapper;
+import br.com.ripplo.modules.usuario.adapters.output.entity.mapper.AtivacaoCadastroMapper;
 import br.com.ripplo.modules.conquista.adapters.output.entity.mapper.ConquistaMapper;
 import br.com.ripplo.modules.metadiaria.adapters.output.entity.mapper.MetasDiariasMapper;
 import br.com.ripplo.modules.usuario.adapters.input.cadastro.dto.request.CadastroUsuarioInputRequest;

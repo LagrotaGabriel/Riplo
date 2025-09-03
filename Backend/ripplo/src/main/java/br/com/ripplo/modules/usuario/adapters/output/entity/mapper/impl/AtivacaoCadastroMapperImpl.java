@@ -1,9 +1,9 @@
-package br.com.ripplo.modules.ativacaocadastro.adapters.output.entity.mapper.impl;
+package br.com.ripplo.modules.usuario.adapters.output.entity.mapper.impl;
 
-import br.com.ripplo.modules.ativacaocadastro.adapters.output.entity.AtivacaoCadastroEntity;
-import br.com.ripplo.modules.ativacaocadastro.adapters.output.entity.mapper.AtivacaoCadastroMapper;
-import br.com.ripplo.modules.ativacaocadastro.adapters.output.entity.mapper.CodigoAtivacaoMapper;
-import br.com.ripplo.modules.ativacaocadastro.domain.models.AtivacaoCadastro;
+import br.com.ripplo.modules.usuario.adapters.output.entity.AtivacaoCadastroEntity;
+import br.com.ripplo.modules.usuario.adapters.output.entity.mapper.AtivacaoCadastroMapper;
+import br.com.ripplo.modules.usuario.adapters.output.entity.mapper.CodigoAtivacaoMapper;
+import br.com.ripplo.modules.usuario.domain.models.AtivacaoCadastro;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

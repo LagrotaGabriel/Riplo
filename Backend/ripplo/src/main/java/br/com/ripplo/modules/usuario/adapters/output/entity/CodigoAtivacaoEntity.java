@@ -1,4 +1,4 @@
-package br.com.ripplo.modules.ativacaocadastro.adapters.output.entity;
+package br.com.ripplo.modules.usuario.adapters.output.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
