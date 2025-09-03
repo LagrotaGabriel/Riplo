@@ -1,5 +1,6 @@
 package br.com.ripplo.modules.usuario.domain.usecases.bean;
 
+import br.com.ripplo.modules.email.services.EmailService;
 import br.com.ripplo.modules.usuario.adapters.output.entity.mapper.UsuarioMapper;
 import br.com.ripplo.modules.usuario.domain.usecases.impl.UsuarioUseCaseImpl;
 import br.com.ripplo.modules.usuario.ports.output.UsuarioRepositoryOutputPort;
@@ -11,8 +12,9 @@ public class UsuarioUseCaseConfig {
 
     @Bean
     public UsuarioUseCaseImpl usuarioUseCase(UsuarioRepositoryOutputPort usuarioRepositoryOutputPort,
-                                             UsuarioMapper usuarioMapper) {
+                                             UsuarioMapper usuarioMapper,
+                                             EmailService emailService) {
 
-        return new UsuarioUseCaseImpl(usuarioRepositoryOutputPort, usuarioMapper);
+        return new UsuarioUseCaseImpl(usuarioRepositoryOutputPort, usuarioMapper, emailService);
     }
 }

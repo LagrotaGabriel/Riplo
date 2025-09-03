@@ -15,10 +15,35 @@ public class AtivacaoCadastro {
     public AtivacaoCadastro() {
     }
 
-    public void populaNovaAtivacaoCadastro() {
+    public void popularNovaAtivacaoCadastro() {
         this.isAtivado = false;
         this.dataHoraAtivacao = null;
-        this.codigosAtivacao.add(new CodigoAtivacao());
+        geraNovoCodigoAtivacao();
+    }
+
+    public Integer obtemUltimoCodigoDeAtivacaoAtivo() {
+
+        if (this.codigosAtivacao == null) this.codigosAtivacao = new ArrayList<>();
+
+        CodigoAtivacao codigoAtivacaoAtivo =
+                this.codigosAtivacao.stream()
+                        .filter(codigo -> codigo.getDataHoraExpiracao().isAfter(LocalDateTime.now()))
+                        .reduce((first, second) -> second)
+                        .orElse(null);
+
+        if (codigoAtivacaoAtivo != null) {
+            return codigoAtivacaoAtivo.getCodigoAtivacao();
+        }
+
+        return geraNovoCodigoAtivacao().getCodigoAtivacao();
+    }
+
+    public CodigoAtivacao geraNovoCodigoAtivacao() {
+
+        CodigoAtivacao novoCodigo = new CodigoAtivacao();
+        novoCodigo.popularObjeto();
+        this.codigosAtivacao.add(novoCodigo);
+        return novoCodigo;
     }
 
     public UUID getId() {
