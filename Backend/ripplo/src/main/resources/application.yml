@@ -71,3 +71,8 @@ management:
       enabled: true
 
 URL_FRONT: ${URL_FRONTEND}
+
+# Properties do Amazon SES
+SES_ACCESS: ${SES_ACCESS:123456}
+SES_SECRET: ${SES_SECRET:123456}
+EMAIL_RIPLO_SES: ${EMAIL_RIPLO_SES:email@gmail.com}
