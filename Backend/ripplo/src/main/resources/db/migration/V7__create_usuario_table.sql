@@ -7,6 +7,7 @@ CREATE TABLE tb_riplo_usuario (
     str_senha_usr VARCHAR(60) NOT NULL,
     dbl_peso_usr DOUBLE PRECISION,
     int_idade_usr INTEGER,
+    enm_statusconta_usr VARCHAR(255) NOT NULL
     cod_preferencias_usr UUID,
     cod_ativacaocadastro_usr UUID NOT NULL,
     CONSTRAINT fk_preferencias FOREIGN KEY (cod_preferencias_usr) REFERENCES tb_riplo_preferenciasusuario (cod_preferencias_pfu),

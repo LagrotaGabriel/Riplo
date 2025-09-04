@@ -2,6 +2,7 @@ package br.com.ripplo.adapters.usuario.output.entity;
 
 import br.com.ripplo.adapters.conquista.output.entity.ConquistaEntity;
 import br.com.ripplo.adapters.metadiaria.output.entity.MetaDiariaEntity;
+import br.com.ripplo.adapters.usuario.output.entity.enums.StatusContaEnum;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.Comment;
@@ -51,6 +52,11 @@ public class UsuarioEntity {
     @Comment("Idade do usuário")
     @Column(name = "int_idade_usr")
     private Integer idade;
+
+    @Enumerated(EnumType.STRING)
+    @Comment("Status atual da conta do usuário")
+    @Column(name = "enm_statusconta_usr", nullable = false)
+    private StatusContaEnum statusConta;
 
     @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @JoinColumn(name = "cod_preferencias_usr")
