@@ -15,6 +15,17 @@ public class AtivacaoCadastro {
     public AtivacaoCadastro() {
     }
 
+    public AtivacaoCadastro(UUID id,
+                            LocalDateTime dataHoraAtivacao,
+                            Boolean isAtivado,
+                            List<CodigoAtivacao> codigosAtivacao) {
+
+        this.id = id;
+        this.dataHoraAtivacao = dataHoraAtivacao;
+        this.isAtivado = isAtivado;
+        this.codigosAtivacao = codigosAtivacao;
+    }
+
     public void popularNovaAtivacaoCadastro() {
         this.isAtivado = false;
         this.dataHoraAtivacao = null;
@@ -44,6 +55,22 @@ public class AtivacaoCadastro {
         novoCodigo.popularObjeto();
         this.codigosAtivacao.add(novoCodigo);
         return novoCodigo;
+    }
+
+    public boolean isCodigoAtivacaoEnviadoValido(Integer codigo) {
+
+        if (this.codigosAtivacao == null) return false;
+
+        return this.codigosAtivacao.stream()
+                .anyMatch(codigoAtivacao ->
+                        codigoAtivacao.getCodigoAtivacao().equals(codigo)
+                                && codigoAtivacao.getDataHoraExpiracao().isAfter(LocalDateTime.now())
+                );
+    }
+
+    public void ativarCadastro() {
+        this.isAtivado = true;
+        this.dataHoraAtivacao = LocalDateTime.now();
     }
 
     public UUID getId() {
