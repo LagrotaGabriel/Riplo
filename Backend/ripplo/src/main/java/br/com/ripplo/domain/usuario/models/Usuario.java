@@ -1,5 +1,6 @@
 package br.com.ripplo.domain.usuario.models;
 
+import br.com.ripplo.adapters.usuario.output.entity.enums.StatusContaEnum;
 import br.com.ripplo.domain.conquista.models.Conquista;
 import br.com.ripplo.domain.metadiaria.models.MetaDiaria;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -17,6 +18,7 @@ public class Usuario {
     private String senha;
     private Double peso;
     private Integer idade;
+    private StatusContaEnum statusConta;
     private PreferenciasUsuario preferencias;
     private AtivacaoCadastro ativacaoCadastro;
     private List<MetaDiaria> metasDiarias;
@@ -29,6 +31,7 @@ public class Usuario {
                    String senha,
                    Double peso,
                    Integer idade,
+                   StatusContaEnum statusConta,
                    PreferenciasUsuario preferencias,
                    AtivacaoCadastro ativacaoCadastro,
                    List<MetaDiaria> metasDiarias,
@@ -41,6 +44,7 @@ public class Usuario {
         this.senha = senha;
         this.peso = peso;
         this.idade = idade;
+        this.statusConta = statusConta;
         this.preferencias = preferencias;
         this.ativacaoCadastro = ativacaoCadastro;
         this.metasDiarias = metasDiarias;
@@ -51,6 +55,7 @@ public class Usuario {
 
         this.dataHoraCadastro = LocalDateTime.now();
         this.setSenha(new BCryptPasswordEncoder().encode(this.senha));
+        this.statusConta = StatusContaEnum.CRIADA_SEM_VERIFICACAO_EMAIL;
 
         this.ativacaoCadastro = new AtivacaoCadastro();
         this.ativacaoCadastro.popularNovaAtivacaoCadastro();
@@ -83,6 +88,7 @@ public class Usuario {
         if (this.ativacaoCadastro == null)
             throw new IllegalArgumentException("Não é possível ativar uma conta sem um código de ativação.");
 
+        this.statusConta = StatusContaEnum.VERIFICADA_SEM_PREENCHIMENTO_PREFERENCIAS;
         this.ativacaoCadastro.ativarCadastro();
     }
 
@@ -140,6 +146,14 @@ public class Usuario {
 
     public void setIdade(Integer idade) {
         this.idade = idade;
+    }
+
+    public StatusContaEnum getStatusConta() {
+        return statusConta;
+    }
+
+    public void setStatusConta(StatusContaEnum statusConta) {
+        this.statusConta = statusConta;
     }
 
     public PreferenciasUsuario getPreferencias() {
