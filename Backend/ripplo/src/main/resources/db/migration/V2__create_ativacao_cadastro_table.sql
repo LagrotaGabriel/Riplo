@@ -1,7 +1,7 @@
 -- Arquivo: src/main/resources/db.migration/V2__create_ativacao_cadastro_table.sql
 CREATE TABLE tb_riplo_ativacaocadastro (
     cod_ativacaocadastro_atc UUID PRIMARY KEY NOT NULL,
-    ldt_ativacaocadastro_atc TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    ldt_ativacaocadastro_atc TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     bln_ativado_atc BOOLEAN NOT NULL
 );
 
