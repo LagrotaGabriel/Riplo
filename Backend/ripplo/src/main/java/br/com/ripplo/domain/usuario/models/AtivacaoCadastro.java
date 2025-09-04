@@ -23,7 +23,7 @@ public class AtivacaoCadastro {
         this.id = id;
         this.dataHoraAtivacao = dataHoraAtivacao;
         this.isAtivado = isAtivado;
-        this.codigosAtivacao = codigosAtivacao;
+        this.codigosAtivacao = codigosAtivacao != null ? new ArrayList<>(codigosAtivacao) : new ArrayList<>();
     }
 
     public void popularNovaAtivacaoCadastro() {
