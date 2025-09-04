@@ -17,6 +17,9 @@ public class PreferenciasUsuarioMapperImpl implements PreferenciasUsuarioMapper 
                 preferencias.getId(),
                 preferencias.getHoraInicioDia(),
                 preferencias.getHoraTerminoDia(),
+                preferencias.getPeso(),
+                preferencias.getIdade(),
+                preferencias.getMetaDiariaSugerida(),
                 preferencias.getSexo(),
                 preferencias.getAtividadeFisica(),
                 preferencias.getUnidadeMedidaLiquido()
@@ -32,6 +35,9 @@ public class PreferenciasUsuarioMapperImpl implements PreferenciasUsuarioMapper 
                 preferencias.getId(),
                 preferencias.getHoraInicioDia(),
                 preferencias.getHoraTerminoDia(),
+                preferencias.getPeso(),
+                preferencias.getIdade(),
+                preferencias.getMetaDiariaSugerida(),
                 preferencias.getSexo(),
                 preferencias.getAtividadeFisica(),
                 preferencias.getUnidadeMedidaLiquido()

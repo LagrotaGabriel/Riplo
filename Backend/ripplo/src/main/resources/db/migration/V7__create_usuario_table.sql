@@ -5,8 +5,6 @@ CREATE TABLE tb_riplo_usuario (
     str_nome_usr VARCHAR(60) NOT NULL,
     str_email_usr VARCHAR(60) UNIQUE,
     str_senha_usr VARCHAR(60) NOT NULL,
-    dbl_peso_usr DOUBLE PRECISION,
-    int_idade_usr INTEGER,
     enm_statusconta_usr VARCHAR(255) NOT NULL,
     cod_preferencias_usr UUID,
     cod_ativacaocadastro_usr UUID NOT NULL,

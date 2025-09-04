@@ -32,6 +32,18 @@ public class PreferenciasUsuarioEntity {
     @Column(name = "str_horaterminodia_pfu", nullable = false)
     private String horaTerminoDia;
 
+    @Comment("Peso do usuário")
+    @Column(name = "dbl_peso_pfu", nullable = false)
+    private Double peso;
+
+    @Comment("Idade do usuário")
+    @Column(name = "int_idade_pfu", nullable = false)
+    private Integer idade;
+
+    @Comment("Meta diária sugerida para o usuário")
+    @Column(name = "dbl_metadiariasugerida_pfu", nullable = false)
+    private Double metaDiariaSugerida;
+
     @Enumerated(EnumType.STRING)
     @Comment("Sexo biológico do usuário")
     @Column(name = "enm_sexo_pfu", nullable = false)

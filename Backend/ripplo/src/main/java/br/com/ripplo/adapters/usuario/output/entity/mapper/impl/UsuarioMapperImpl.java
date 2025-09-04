@@ -6,6 +6,7 @@ import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.CadastroUsuario
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.response.CadastroUsuarioInputResponse;
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.response.enums.StatusCadastroUsuarioEnum;
 import br.com.ripplo.adapters.usuario.output.entity.UsuarioEntity;
+import br.com.ripplo.adapters.usuario.output.entity.enums.StatusContaEnum;
 import br.com.ripplo.adapters.usuario.output.entity.mapper.AtivacaoCadastroMapper;
 import br.com.ripplo.adapters.usuario.output.entity.mapper.PreferenciasUsuarioMapper;
 import br.com.ripplo.adapters.usuario.output.entity.mapper.UsuarioMapper;
@@ -33,8 +34,6 @@ public class UsuarioMapperImpl implements UsuarioMapper {
                 usuario.getNome(),
                 usuario.getEmail(),
                 usuario.getSenha(),
-                usuario.getPeso(),
-                usuario.getIdade(),
                 usuario.getStatusConta(),
                 preferenciasUsuarioMapper.toEntityFromDomain(usuario.getPreferencias()),
                 ativacaoCadastroMapper.toEntityFromDomain(usuario.getAtivacaoCadastro()),
@@ -52,8 +51,6 @@ public class UsuarioMapperImpl implements UsuarioMapper {
                 entity.getNome(),
                 entity.getEmail(),
                 entity.getSenha(),
-                entity.getPeso(),
-                entity.getIdade(),
                 entity.getStatusConta(),
                 preferenciasUsuarioMapper.toDomainFromEntity(entity.getPreferencias()),
                 ativacaoCadastroMapper.toDomainFromEntity(entity.getAtivacaoCadastro()),
@@ -71,9 +68,7 @@ public class UsuarioMapperImpl implements UsuarioMapper {
                 request.nome(),
                 request.email(),
                 request.senha(),
-                null,
-                null,
-                null,
+                StatusContaEnum.CRIADA_SEM_VERIFICACAO_EMAIL,
                 null,
                 null,
                 new ArrayList<>(),

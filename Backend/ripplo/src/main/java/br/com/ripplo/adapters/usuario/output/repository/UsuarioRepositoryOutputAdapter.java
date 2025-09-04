@@ -8,6 +8,7 @@ import br.com.ripplo.ports.usuario.output.UsuarioRepositoryOutputPort;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class UsuarioRepositoryOutputAdapter implements UsuarioRepositoryOutputPort {
@@ -36,5 +37,10 @@ public class UsuarioRepositoryOutputAdapter implements UsuarioRepositoryOutputPo
     @Override
     public Optional<UsuarioEntity> findByEmail(String email) {
         return usuarioJpaRepository.findByEmail(email);
+    }
+
+    @Override
+    public Optional<UsuarioEntity> findById(UUID idUsuarioSessao) {
+        return usuarioJpaRepository.findById(idUsuarioSessao);
     }
 }
