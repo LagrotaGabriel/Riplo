@@ -1,5 +1,6 @@
 package br.com.ripplo.domain.usuario.models;
 
+import br.com.ripplo.adapters.usuario.input.primeiroacesso.dto.request.PrimeiroAcessoUsuarioInputRequest;
 import br.com.ripplo.adapters.usuario.output.entity.enums.StatusContaEnum;
 import br.com.ripplo.domain.conquista.models.Conquista;
 import br.com.ripplo.domain.metadiaria.models.MetaDiaria;
@@ -16,8 +17,6 @@ public class Usuario {
     private String nome;
     private String email;
     private String senha;
-    private Double peso;
-    private Integer idade;
     private StatusContaEnum statusConta;
     private PreferenciasUsuario preferencias;
     private AtivacaoCadastro ativacaoCadastro;
@@ -29,8 +28,6 @@ public class Usuario {
                    String nome,
                    String email,
                    String senha,
-                   Double peso,
-                   Integer idade,
                    StatusContaEnum statusConta,
                    PreferenciasUsuario preferencias,
                    AtivacaoCadastro ativacaoCadastro,
@@ -42,8 +39,6 @@ public class Usuario {
         this.nome = nome;
         this.email = email;
         this.senha = senha;
-        this.peso = peso;
-        this.idade = idade;
         this.statusConta = statusConta;
         this.preferencias = preferencias;
         this.ativacaoCadastro = ativacaoCadastro;
@@ -92,6 +87,22 @@ public class Usuario {
         this.ativacaoCadastro.ativarCadastro();
     }
 
+    public boolean isPreferenciasDefinidas() {
+        return this.preferencias != null || this.statusConta == StatusContaEnum.ATIVA;
+    }
+
+    public void definirPreferenciasUsuario(PrimeiroAcessoUsuarioInputRequest primeiroAcessoUsuarioInputRequest) {
+
+        if (primeiroAcessoUsuarioInputRequest == null) {
+            throw new IllegalArgumentException("Preferências do usuário não podem ser nulas.");
+        }
+
+        this.preferencias = new PreferenciasUsuario();
+        this.preferencias.popularObjeto(primeiroAcessoUsuarioInputRequest);
+
+        this.statusConta = StatusContaEnum.ATIVA;
+    }
+
     public UUID getId() {
         return id;
     }
@@ -130,22 +141,6 @@ public class Usuario {
 
     public void setSenha(String senha) {
         this.senha = senha;
-    }
-
-    public Double getPeso() {
-        return peso;
-    }
-
-    public void setPeso(Double peso) {
-        this.peso = peso;
-    }
-
-    public Integer getIdade() {
-        return idade;
-    }
-
-    public void setIdade(Integer idade) {
-        this.idade = idade;
     }
 
     public StatusContaEnum getStatusConta() {

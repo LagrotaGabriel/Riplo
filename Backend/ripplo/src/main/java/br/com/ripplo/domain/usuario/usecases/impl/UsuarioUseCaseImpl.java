@@ -4,12 +4,15 @@ import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.AtivacaoUsuario
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.CadastroUsuarioInputRequest;
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.response.CadastroUsuarioInputResponse;
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.response.enums.StatusCadastroUsuarioEnum;
+import br.com.ripplo.adapters.usuario.input.primeiroacesso.dto.request.PrimeiroAcessoUsuarioInputRequest;
+import br.com.ripplo.adapters.usuario.input.primeiroacesso.dto.response.PrimeiroAcessoUsuarioInputResponse;
 import br.com.ripplo.adapters.usuario.output.entity.UsuarioEntity;
 import br.com.ripplo.adapters.usuario.output.entity.mapper.UsuarioMapper;
 import br.com.ripplo.domain.email.services.EmailService;
 import br.com.ripplo.domain.usuario.models.Usuario;
 import br.com.ripplo.domain.usuario.usecases.UsuarioUseCase;
 import br.com.ripplo.infrastructure.annotations.LogExecution;
+import br.com.ripplo.infrastructure.security.user.models.LoginUser;
 import br.com.ripplo.ports.usuario.output.UsuarioRepositoryOutputPort;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -94,5 +97,36 @@ public class UsuarioUseCaseImpl implements UsuarioUseCase {
         usuario.ativarConta();
 
         usuarioRepositoryOutputPort.save(usuario);
+    }
+
+    @Override
+    @Transactional
+    public PrimeiroAcessoUsuarioInputResponse cadastrarPreferenciasUsuario(LoginUser usuarioSessao,
+                                                                           PrimeiroAcessoUsuarioInputRequest primeiroAcessoUsuarioInputRequest) {
+
+        // TODO LANÇAR CUSTOM EXCEPTION. LANÇAR LOG
+        UsuarioEntity usuarioEntity =
+                usuarioRepositoryOutputPort.findById(usuarioSessao.getId())
+                        .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado para o id fornecido"));
+
+        Usuario usuario = usuarioMapper.toDomainFromEntity(usuarioEntity);
+
+        if (!usuario.isCadastroUsuarioAtivo()) {
+            // TODO LANÇAR CUSTOM EXCEPTION. LANÇAR LOG
+            throw new IllegalArgumentException("A conta do usuário não está ativa.");
+        }
+
+        if (usuario.isPreferenciasDefinidas()) {
+            // TODO LANÇAR CUSTOM EXCEPTION. LANÇAR LOG
+            throw new IllegalArgumentException("As preferências do usuário já foram definidas.");
+        }
+
+        usuario.definirPreferenciasUsuario(
+                primeiroAcessoUsuarioInputRequest
+        );
+
+        usuarioRepositoryOutputPort.save(usuario);
+
+        return new PrimeiroAcessoUsuarioInputResponse(usuario.getPreferencias().getMetaDiariaSugerida());
     }
 }
