@@ -7,6 +7,8 @@ import br.com.ripplo.domain.usuario.models.Usuario;
 import br.com.ripplo.ports.usuario.output.UsuarioRepositoryOutputPort;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public class UsuarioRepositoryOutputAdapter implements UsuarioRepositoryOutputPort {
 
@@ -26,8 +28,13 @@ public class UsuarioRepositoryOutputAdapter implements UsuarioRepositoryOutputPo
 
     @Override
     public Boolean existsByEmail(String email) {
-            return usuarioJpaRepository.existsByEmail(
-                    email
-            );
+        return usuarioJpaRepository.existsByEmail(
+                email
+        );
+    }
+
+    @Override
+    public Optional<UsuarioEntity> findByEmail(String email) {
+        return usuarioJpaRepository.findByEmail(email);
     }
 }
