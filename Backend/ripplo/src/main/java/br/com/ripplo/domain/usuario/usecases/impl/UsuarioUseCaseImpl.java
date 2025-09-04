@@ -1,13 +1,15 @@
 package br.com.ripplo.domain.usuario.usecases.impl;
 
+import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.AtivacaoUsuarioInputRequest;
+import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.CadastroUsuarioInputRequest;
+import br.com.ripplo.adapters.usuario.input.cadastro.dto.response.CadastroUsuarioInputResponse;
+import br.com.ripplo.adapters.usuario.input.cadastro.dto.response.enums.StatusCadastroUsuarioEnum;
+import br.com.ripplo.adapters.usuario.output.entity.UsuarioEntity;
+import br.com.ripplo.adapters.usuario.output.entity.mapper.UsuarioMapper;
+import br.com.ripplo.domain.email.services.EmailService;
 import br.com.ripplo.domain.usuario.models.Usuario;
 import br.com.ripplo.domain.usuario.usecases.UsuarioUseCase;
 import br.com.ripplo.infrastructure.annotations.LogExecution;
-import br.com.ripplo.domain.email.services.EmailService;
-import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.CadastroUsuarioInputRequest;
-import br.com.ripplo.adapters.usuario.input.cadastro.dto.response.CadastroUsuarioInputResponse;
-import br.com.ripplo.adapters.usuario.output.entity.UsuarioEntity;
-import br.com.ripplo.adapters.usuario.output.entity.mapper.UsuarioMapper;
 import br.com.ripplo.ports.usuario.output.UsuarioRepositoryOutputPort;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,6 +33,7 @@ public class UsuarioUseCaseImpl implements UsuarioUseCase {
     @Transactional
     public CadastroUsuarioInputResponse cadastrarUsuario(CadastroUsuarioInputRequest request) {
 
+        // TODO SE EMAIL JÁ EXISTE E CONTA NÃO FOI ATIVADA, REENVIAR CÓDIGO DE ATIVAÇÃO E RETORNAR RESPONSE COM DADOS DO USUARIO
         if (usuarioRepositoryOutputPort.existsByEmail(request.email())) {
             // TODO LANÇAR CUSTOM EXCEPTION. LANÇAR LOG
             throw new IllegalArgumentException("Já existe um usuário cadastrado com esse e-mail.");
@@ -45,6 +48,26 @@ public class UsuarioUseCaseImpl implements UsuarioUseCase {
 
         emailService.enviarEmailAtivacaoConta(usuario.getNome(), usuario.getEmail(), ultimoCodigoDeAtivacaoAtivo);
 
-        return usuarioMapper.toCadastroUsuarioInputResponseFromEntity(usuarioPersistido);
+        return usuarioMapper.toCadastroUsuarioInputResponseFromEntity(usuarioPersistido, StatusCadastroUsuarioEnum.CRIADO_COM_SUCESSO);
+    }
+
+    @Override
+    public void ativarContaUsuario(AtivacaoUsuarioInputRequest ativacaoUsuarioInputRequest) {
+
+        UsuarioEntity usuarioEntity =
+                usuarioRepositoryOutputPort.findByEmail(ativacaoUsuarioInputRequest.email())
+                        .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado para o e-mail fornecido."));
+
+        Usuario usuario = usuarioMapper.toDomainFromEntity(usuarioEntity);
+
+        if (usuario.isCadastroUsuarioAtivo()) {
+            // TODO LANÇAR CUSTOM EXCEPTION. LANÇAR LOG
+            throw new IllegalArgumentException("A conta do usuário já está ativa.");
+        }
+
+        usuario.validarCodigoDeAtivacaoEnviado(ativacaoUsuarioInputRequest.codigo());
+        usuario.ativarConta();
+
+        usuarioRepositoryOutputPort.save(usuario);
     }
 }

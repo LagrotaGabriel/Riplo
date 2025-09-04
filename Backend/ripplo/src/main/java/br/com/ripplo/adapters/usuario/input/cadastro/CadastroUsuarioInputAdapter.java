@@ -1,5 +1,6 @@
 package br.com.ripplo.adapters.usuario.input.cadastro;
 
+import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.AtivacaoUsuarioInputRequest;
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.CadastroUsuarioInputRequest;
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.response.CadastroUsuarioInputResponse;
 import br.com.ripplo.domain.usuario.usecases.UsuarioUseCase;
@@ -17,5 +18,11 @@ public class CadastroUsuarioInputAdapter implements CadastroUsuarioInputPort {
     @Override
     public ResponseEntity<CadastroUsuarioInputResponse> cadastrarUsuario(CadastroUsuarioInputRequest cadastroUsuarioInputRequest) {
         return ResponseEntity.ok().body(usuarioUseCase.cadastrarUsuario(cadastroUsuarioInputRequest));
+    }
+
+    @Override
+    public ResponseEntity<Void> ativarContaUsuario(AtivacaoUsuarioInputRequest ativacaoUsuarioInputRequest) {
+        usuarioUseCase.ativarContaUsuario(ativacaoUsuarioInputRequest);
+        return ResponseEntity.noContent().build();
     }
 }
