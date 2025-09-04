@@ -36,8 +36,8 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/v1/riplo/auth/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/v1/usuarios/cadastro").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/usuarios/login/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/usuarios/cadastro/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/health").permitAll()
                         .anyRequest().authenticated()
                 )
