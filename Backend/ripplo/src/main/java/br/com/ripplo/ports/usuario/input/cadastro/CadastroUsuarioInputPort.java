@@ -1,5 +1,6 @@
 package br.com.ripplo.ports.usuario.input.cadastro;
 
+import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.AtivacaoUsuarioInputRequest;
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.CadastroUsuarioInputRequest;
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.response.CadastroUsuarioInputResponse;
 import jakarta.validation.Valid;
@@ -14,5 +15,10 @@ public interface CadastroUsuarioInputPort {
     @PostMapping
     ResponseEntity<CadastroUsuarioInputResponse> cadastrarUsuario(
             @Valid @RequestBody CadastroUsuarioInputRequest cadastroUsuarioInputRequest
+    );
+
+    @PostMapping("/ativacao")
+    ResponseEntity<Void> ativarContaUsuario(
+            @Valid @RequestBody AtivacaoUsuarioInputRequest ativacaoUsuarioInputRequest
     );
 }
