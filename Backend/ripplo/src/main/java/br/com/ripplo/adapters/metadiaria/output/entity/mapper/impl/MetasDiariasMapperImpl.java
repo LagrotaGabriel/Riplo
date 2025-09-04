@@ -39,4 +39,28 @@ public class MetasDiariasMapperImpl implements MetasDiariasMapper {
                 registroConsumoMapper.toEntityFromDomainList(metaDiaria.getRegistrosConsumo())
         );
     }
+
+    @Override
+    public List<MetaDiaria> toDomainListFromEntityList(List<MetaDiariaEntity> metasDiarias) {
+
+        if (metasDiarias == null) return new ArrayList<>();
+
+        return metasDiarias.stream()
+                .map(this::toDomainFromEntity)
+                .toList();
+    }
+
+    @Override
+    public MetaDiaria toDomainFromEntity(MetaDiariaEntity metaDiaria) {
+
+        if (metaDiaria == null) return null;
+
+        return new MetaDiaria(
+                metaDiaria.getId(),
+                metaDiaria.getData(),
+                metaDiaria.getQuantidadeAlvo(),
+                metaDiaria.getQuantidadeAtual(),
+                registroConsumoMapper.toDomainListFromEntityList(metaDiaria.getRegistrosConsumo())
+        );
+    }
 }

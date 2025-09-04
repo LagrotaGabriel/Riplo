@@ -4,7 +4,6 @@ import br.com.ripplo.adapters.consumo.output.entity.RegistroConsumoEntity;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.Comment;
-import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -26,7 +25,6 @@ public class MetaDiariaEntity {
     @Column(name = "cod_metadiaria_mtd", nullable = false, updatable = false)
     private UUID id;
 
-    @CreationTimestamp
     @Comment("Data da meta diária")
     @Column(name = "dt_data_mtd", nullable = false, updatable = false)
     private LocalDate data;

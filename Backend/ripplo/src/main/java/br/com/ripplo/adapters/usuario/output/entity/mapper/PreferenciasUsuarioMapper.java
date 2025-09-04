@@ -6,4 +6,6 @@ import br.com.ripplo.domain.usuario.models.PreferenciasUsuario;
 public interface PreferenciasUsuarioMapper {
 
     PreferenciasUsuarioEntity toEntityFromDomain(PreferenciasUsuario preferencias);
+
+    PreferenciasUsuario toDomainFromEntity(PreferenciasUsuarioEntity preferencias);
 }

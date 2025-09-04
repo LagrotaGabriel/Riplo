@@ -10,4 +10,8 @@ public interface MetasDiariasMapper {
     List<MetaDiariaEntity> toEntityListFromDomainList(List<MetaDiaria> metasDiarias);
 
     MetaDiariaEntity toEntityFromDomain(MetaDiaria metaDiaria);
+
+    List<MetaDiaria> toDomainListFromEntityList(List<MetaDiariaEntity> metasDiarias);
+
+    MetaDiaria toDomainFromEntity(MetaDiariaEntity metaDiaria);
 }

@@ -25,4 +25,17 @@ public class AtivacaoCadastroMapperImpl implements AtivacaoCadastroMapper {
                 codigoAtivacaoMapper.toEntityListFromDomainList(ativacaoCadastro.getCodigosAtivacao())
         );
     }
+
+    @Override
+    public AtivacaoCadastro toDomainFromEntity(AtivacaoCadastroEntity ativacaoCadastro) {
+
+        if (ativacaoCadastro == null) return null;
+
+        return new AtivacaoCadastro(
+                ativacaoCadastro.getId(),
+                ativacaoCadastro.getDataHoraAtivacao(),
+                ativacaoCadastro.getIsAtivado(),
+                codigoAtivacaoMapper.toDomainListFromEntityList(ativacaoCadastro.getCodigosAtivacao())
+        );
+    }
 }

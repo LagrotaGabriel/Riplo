@@ -22,4 +22,19 @@ public class PreferenciasUsuarioMapperImpl implements PreferenciasUsuarioMapper 
                 preferencias.getUnidadeMedidaLiquido()
         );
     }
+
+    @Override
+    public PreferenciasUsuario toDomainFromEntity(PreferenciasUsuarioEntity preferencias) {
+
+        if (preferencias == null) return null;
+
+        return new PreferenciasUsuario(
+                preferencias.getId(),
+                preferencias.getHoraInicioDia(),
+                preferencias.getHoraTerminoDia(),
+                preferencias.getSexo(),
+                preferencias.getAtividadeFisica(),
+                preferencias.getUnidadeMedidaLiquido()
+        );
+    }
 }

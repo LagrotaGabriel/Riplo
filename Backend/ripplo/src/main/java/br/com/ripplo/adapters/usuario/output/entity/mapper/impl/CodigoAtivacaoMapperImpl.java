@@ -5,6 +5,7 @@ import br.com.ripplo.adapters.usuario.output.entity.mapper.CodigoAtivacaoMapper;
 import br.com.ripplo.domain.usuario.models.CodigoAtivacao;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,11 +27,37 @@ public class CodigoAtivacaoMapperImpl implements CodigoAtivacaoMapper {
 
         if (codigoAtivacao == null) return null;
 
+        LocalDateTime dataHoraEmissao = LocalDateTime.now();
+        LocalDateTime dataHoraExpiracao = dataHoraEmissao.plusHours(1); // Exemplo: expira em 1 hora
+
         return new CodigoAtivacaoEntity(
                 codigoAtivacao.getId(),
-                codigoAtivacao.getDataHoraEmissao(),
-                codigoAtivacao.getDataHoraExpiracao(),
+                dataHoraEmissao,
+                dataHoraExpiracao,
                 codigoAtivacao.getCodigoAtivacao()
+        );
+    }
+
+    @Override
+    public List<CodigoAtivacao> toDomainListFromEntityList(List<CodigoAtivacaoEntity> codigosAtivacao) {
+
+        if (codigosAtivacao == null) return new ArrayList<>();
+
+        return codigosAtivacao.stream()
+                .map(this::toDomainFromEntity)
+                .toList();
+    }
+
+    @Override
+    public CodigoAtivacao toDomainFromEntity(CodigoAtivacaoEntity codigoAtivacaoEntity) {
+
+        if (codigoAtivacaoEntity == null) return null;
+
+        return new CodigoAtivacao(
+                codigoAtivacaoEntity.getId(),
+                codigoAtivacaoEntity.getDataHoraEmissao(),
+                codigoAtivacaoEntity.getDataHoraExpiracao(),
+                codigoAtivacaoEntity.getCodigoAtivacao()
         );
     }
 }

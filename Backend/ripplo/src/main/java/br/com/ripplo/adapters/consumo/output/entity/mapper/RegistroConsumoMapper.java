@@ -10,4 +10,8 @@ public interface RegistroConsumoMapper {
     List<RegistroConsumoEntity> toEntityFromDomainList(List<RegistroConsumo> registrosConsumo);
 
     RegistroConsumoEntity toEntityFromDomain(RegistroConsumo registroConsumo);
+
+    List<RegistroConsumo> toDomainListFromEntityList(List<RegistroConsumoEntity> registrosConsumo);
+
+    RegistroConsumo toDomainFromEntity(RegistroConsumoEntity registroConsumoEntity);
 }
