@@ -9,6 +9,15 @@ public class RegistroConsumo {
     private LocalDateTime dataHoraCadastro;
     private Double quantidadeConsumida;
 
+    public RegistroConsumo(UUID id,
+                           LocalDateTime dataHoraCadastro,
+                           Double quantidadeConsumida) {
+
+        this.id = id;
+        this.dataHoraCadastro = dataHoraCadastro;
+        this.quantidadeConsumida = quantidadeConsumida;
+    }
+
     public UUID getId() {
         return id;
     }

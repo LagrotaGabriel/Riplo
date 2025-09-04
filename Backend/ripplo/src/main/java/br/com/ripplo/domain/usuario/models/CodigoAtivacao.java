@@ -13,6 +13,17 @@ public class CodigoAtivacao {
     public CodigoAtivacao() {
     }
 
+    public CodigoAtivacao(UUID id,
+                          LocalDateTime dataHoraEmissao,
+                          LocalDateTime dataHoraExpiracao,
+                          Integer codigoAtivacao) {
+
+        this.id = id;
+        this.dataHoraEmissao = dataHoraEmissao;
+        this.dataHoraExpiracao = dataHoraExpiracao;
+        this.codigoAtivacao = codigoAtivacao;
+    }
+
     public void popularObjeto() {
         this.dataHoraEmissao = LocalDateTime.now();
         this.dataHoraExpiracao = this.dataHoraEmissao.plusHours(1);

@@ -11,6 +11,15 @@ public class Conquista {
     private LocalDateTime dataHoraObtencao;
     private TipoConquistaEnum tipoConquista;
 
+    public Conquista(UUID id,
+                     LocalDateTime dataHoraObtencao,
+                     TipoConquistaEnum tipoConquista) {
+
+        this.id = id;
+        this.dataHoraObtencao = dataHoraObtencao;
+        this.tipoConquista = tipoConquista;
+    }
+
     public Conquista(TipoConquistaEnum tipoConquista) {
         this.dataHoraObtencao = LocalDateTime.now();
         this.tipoConquista = tipoConquista;

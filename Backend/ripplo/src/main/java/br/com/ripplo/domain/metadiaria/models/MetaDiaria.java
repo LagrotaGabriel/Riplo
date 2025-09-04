@@ -15,6 +15,19 @@ public class MetaDiaria {
     private Double quantidadeAtual;
     private List<RegistroConsumo> registrosConsumo = new ArrayList<>();
 
+    public MetaDiaria(UUID id,
+                      LocalDate data,
+                      Double quantidadeAlvo,
+                      Double quantidadeAtual,
+                      List<RegistroConsumo> registrosConsumo) {
+
+        this.id = id;
+        this.data = data;
+        this.quantidadeAlvo = quantidadeAlvo;
+        this.quantidadeAtual = quantidadeAtual;
+        this.registrosConsumo = registrosConsumo;
+    }
+
     public UUID getId() {
         return id;
     }

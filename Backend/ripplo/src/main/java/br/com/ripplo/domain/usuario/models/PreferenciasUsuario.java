@@ -15,6 +15,21 @@ public class PreferenciasUsuario {
     private AtividadeFisicaEnum atividadeFisica;
     private UnidadeMedidaLiquidoEnum unidadeMedidaLiquido;
 
+    public PreferenciasUsuario(UUID id,
+                               String horaInicioDia,
+                               String horaTerminoDia,
+                               SexoEnum sexo,
+                               AtividadeFisicaEnum atividadeFisica,
+                               UnidadeMedidaLiquidoEnum unidadeMedidaLiquido) {
+
+        this.id = id;
+        this.horaInicioDia = horaInicioDia;
+        this.horaTerminoDia = horaTerminoDia;
+        this.sexo = sexo;
+        this.atividadeFisica = atividadeFisica;
+        this.unidadeMedidaLiquido = unidadeMedidaLiquido;
+    }
+
     public UUID getId() {
         return id;
     }
