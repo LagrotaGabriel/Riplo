@@ -28,7 +28,6 @@ public class CodigoAtivacaoEntity {
     @Comment("Data e hora de emissão do código de ativação do cadastro do usuário")
     private LocalDateTime dataHoraEmissao;
 
-    @CreationTimestamp
     @Column(name = "ldt_datahoraexpiracao_cda", nullable = false, updatable = false)
     @Comment("Data e hora de expiração do código de ativação do cadastro do usuário")
     private LocalDateTime dataHoraExpiracao;

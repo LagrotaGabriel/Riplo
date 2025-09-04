@@ -3,7 +3,6 @@ package br.com.ripplo.adapters.usuario.output.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.Comment;
-import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -25,7 +24,6 @@ public class AtivacaoCadastroEntity {
     @Column(name = "cod_ativacaocadastro_atc", nullable = false, updatable = false)
     private UUID id;
 
-    @CreationTimestamp
     @Column(name = "ldt_ativacaocadastro_atc")
     @Comment("Data e hora da ativação do cadastro do usuário")
     private LocalDateTime dataHoraAtivacao;
