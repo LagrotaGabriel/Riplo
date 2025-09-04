@@ -8,7 +8,7 @@ import lombok.Getter;
 public enum StatusContaEnum {
 
     CRIADA_SEM_VERIFICACAO_EMAIL("Conta criada sem verificação de email"),
-    CRIADA_SEM_PREENCHIMENTO_PREFERENCIAS("Conta criada sem preenchimento de preferências"),
+    VERIFICADA_SEM_PREENCHIMENTO_PREFERENCIAS("Conta verificada sem preenchimento de preferências"),
     ATIVA("Conta ativa"),
     INATIVA("Conta inativa");
 
