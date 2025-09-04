@@ -7,8 +7,15 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum SexoEnum {
 
-    MASCULINO("Masculino"),
-    FEMININO("Feminino");
+    MASCULINO(
+            "Masculino",
+            1.0
+    ),
+    FEMININO(
+            "Feminino",
+            0.9
+    );
 
     private final String descricao;
+    private final Double fatorAjuste;
 }
