@@ -67,6 +67,25 @@ public class Usuario {
         return this.ativacaoCadastro.obtemUltimoCodigoDeAtivacaoAtivo();
     }
 
+    public boolean isCadastroUsuarioAtivo() {
+        return this.ativacaoCadastro != null && this.ativacaoCadastro.getAtivado();
+    }
+
+    public void validarCodigoDeAtivacaoEnviado(Integer codigo) {
+
+        // TODO TRATAR EXCEPTION. LANÇAR LOG
+        if (this.ativacaoCadastro == null || !this.ativacaoCadastro.isCodigoAtivacaoEnviadoValido(codigo))
+            throw new IllegalArgumentException("Código de ativação inválido ou expirado.");
+    }
+
+    public void ativarConta() {
+
+        if (this.ativacaoCadastro == null)
+            throw new IllegalArgumentException("Não é possível ativar uma conta sem um código de ativação.");
+
+        this.ativacaoCadastro.ativarCadastro();
+    }
+
     public UUID getId() {
         return id;
     }
