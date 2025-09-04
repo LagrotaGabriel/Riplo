@@ -45,14 +45,6 @@ public class UsuarioEntity {
     @Column(name = "str_senha_usr", length = 60, nullable = false)
     private String senha;
 
-    @Comment("Peso do usuário")
-    @Column(name = "dbl_peso_usr")
-    private Double peso;
-
-    @Comment("Idade do usuário")
-    @Column(name = "int_idade_usr")
-    private Integer idade;
-
     @Enumerated(EnumType.STRING)
     @Comment("Status atual da conta do usuário")
     @Column(name = "enm_statusconta_usr", nullable = false)
