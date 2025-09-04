@@ -10,6 +10,10 @@ public interface UsuarioUseCase {
             CadastroUsuarioInputRequest request
     );
 
+    void reenviarEmailAtivacao(
+            String email
+    );
+
     void ativarContaUsuario(
             AtivacaoUsuarioInputRequest ativacaoUsuarioInputRequest
     );

@@ -2,6 +2,7 @@ package br.com.ripplo.adapters.usuario.input.cadastro;
 
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.AtivacaoUsuarioInputRequest;
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.CadastroUsuarioInputRequest;
+import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.ReenvioEmailInputRequest;
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.response.CadastroUsuarioInputResponse;
 import br.com.ripplo.domain.usuario.usecases.UsuarioUseCase;
 import br.com.ripplo.ports.usuario.input.cadastro.CadastroUsuarioInputPort;
@@ -18,6 +19,12 @@ public class CadastroUsuarioInputAdapter implements CadastroUsuarioInputPort {
     @Override
     public ResponseEntity<CadastroUsuarioInputResponse> cadastrarUsuario(CadastroUsuarioInputRequest cadastroUsuarioInputRequest) {
         return ResponseEntity.ok().body(usuarioUseCase.cadastrarUsuario(cadastroUsuarioInputRequest));
+    }
+
+    @Override
+    public ResponseEntity<Void> reenviarEmailAtivacao(ReenvioEmailInputRequest reenvioEmailInputRequest) {
+        usuarioUseCase.reenviarEmailAtivacao(reenvioEmailInputRequest.email());
+        return ResponseEntity.noContent().build();
     }
 
     @Override

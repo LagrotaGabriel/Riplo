@@ -52,8 +52,33 @@ public class UsuarioUseCaseImpl implements UsuarioUseCase {
     }
 
     @Override
+    @Transactional
+    public void reenviarEmailAtivacao(String email) {
+
+        // TODO LANÇAR CUSTOM EXCEPTION. LANÇAR LOG
+        UsuarioEntity usuarioEntity =
+                usuarioRepositoryOutputPort.findByEmail(email)
+                        .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado para o e-mail fornecido."));
+
+        Usuario usuario = usuarioMapper.toDomainFromEntity(usuarioEntity);
+
+        if (usuario.isCadastroUsuarioAtivo()) {
+            // TODO LANÇAR CUSTOM EXCEPTION. LANÇAR LOG
+            throw new IllegalArgumentException("A conta do usuário já está ativa.");
+        }
+
+        Integer ultimoCodigoDeAtivacaoAtivo = usuario.obtemUltimoCodigoDeAtivacaoAtivo();
+
+        usuarioRepositoryOutputPort.save(usuario);
+
+        emailService.enviarEmailAtivacaoConta(usuario.getNome(), usuario.getEmail(), ultimoCodigoDeAtivacaoAtivo);
+    }
+
+    @Override
+    @Transactional
     public void ativarContaUsuario(AtivacaoUsuarioInputRequest ativacaoUsuarioInputRequest) {
 
+        // TODO LANÇAR CUSTOM EXCEPTION. LANÇAR LOG
         UsuarioEntity usuarioEntity =
                 usuarioRepositoryOutputPort.findByEmail(ativacaoUsuarioInputRequest.email())
                         .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado para o e-mail fornecido."));

@@ -2,6 +2,7 @@ package br.com.ripplo.ports.usuario.input.cadastro;
 
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.AtivacaoUsuarioInputRequest;
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.CadastroUsuarioInputRequest;
+import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.ReenvioEmailInputRequest;
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.response.CadastroUsuarioInputResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -15,6 +16,11 @@ public interface CadastroUsuarioInputPort {
     @PostMapping
     ResponseEntity<CadastroUsuarioInputResponse> cadastrarUsuario(
             @Valid @RequestBody CadastroUsuarioInputRequest cadastroUsuarioInputRequest
+    );
+
+    @PostMapping("/reenviar-email")
+    ResponseEntity<Void> reenviarEmailAtivacao(
+            @Valid @RequestBody ReenvioEmailInputRequest reenvioEmailInputRequest
     );
 
     @PostMapping("/ativacao")
