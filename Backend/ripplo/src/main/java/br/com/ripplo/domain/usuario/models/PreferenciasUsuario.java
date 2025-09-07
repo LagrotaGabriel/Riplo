@@ -58,7 +58,6 @@ public class PreferenciasUsuario {
 
     private void calculaMetaDiariaSugerida() {
 
-        // TODO IMPLEMENTAR LOGS E EXCEPTION CUSTOMIZADA
         if (this.peso == null || this.idade == null || this.sexo == null || this.atividadeFisica == null) {
             throw new IllegalArgumentException("Todos os campos necessários para o cálculo devem estar preenchidos.");
         }

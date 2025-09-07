@@ -76,13 +76,13 @@ public class UsuarioMapperImpl implements UsuarioMapper {
     }
 
     @Override
-    public CadastroUsuarioInputResponse toCadastroUsuarioInputResponseFromEntity(UsuarioEntity usuarioPersistido) {
+    public CadastroUsuarioInputResponse toCadastroUsuarioInputResponseFromDomain(Usuario usuario) {
 
         return new CadastroUsuarioInputResponse(
-                usuarioPersistido.getId(),
-                usuarioPersistido.getNome(),
-                usuarioPersistido.getEmail(),
-                usuarioPersistido.getStatusConta()
+                usuario.getId(),
+                usuario.getNome(),
+                usuario.getEmail(),
+                usuario.getStatusConta()
         );
     }
 }

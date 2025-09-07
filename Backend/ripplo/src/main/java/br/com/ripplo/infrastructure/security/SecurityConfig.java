@@ -21,8 +21,6 @@ import java.util.List;
 @Configuration
 public class SecurityConfig {
 
-    // TODO NO LOGIN, VALIDAR ATRIBUTO isAtivado do AtivacaoCadastro do Usuario
-
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
     public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
