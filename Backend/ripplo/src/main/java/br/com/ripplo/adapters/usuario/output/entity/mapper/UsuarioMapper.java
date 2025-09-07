@@ -13,7 +13,7 @@ public interface UsuarioMapper {
 
     Usuario toDomainFromCadastroUsuarioInputRequest(CadastroUsuarioInputRequest request);
 
-    CadastroUsuarioInputResponse toCadastroUsuarioInputResponseFromEntity(
-            UsuarioEntity usuarioPersistido
+    CadastroUsuarioInputResponse toCadastroUsuarioInputResponseFromDomain(
+            Usuario usuario
     );
 }

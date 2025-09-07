@@ -4,6 +4,7 @@ import br.com.ripplo.adapters.usuario.input.primeiroacesso.dto.request.PrimeiroA
 import br.com.ripplo.adapters.usuario.output.entity.enums.StatusContaEnum;
 import br.com.ripplo.domain.conquista.models.Conquista;
 import br.com.ripplo.domain.metadiaria.models.MetaDiaria;
+import br.com.ripplo.domain.usuario.exception.CodigoAtivacaoContaUsuarioInvalidoException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import java.time.LocalDateTime;
@@ -72,10 +73,8 @@ public class Usuario {
     }
 
     public void validarCodigoDeAtivacaoEnviado(Integer codigo) {
-
-        // TODO TRATAR EXCEPTION. LANÇAR LOG
         if (this.ativacaoCadastro == null || !this.ativacaoCadastro.isCodigoAtivacaoEnviadoValido(codigo))
-            throw new IllegalArgumentException("Código de ativação inválido ou expirado.");
+            throw new CodigoAtivacaoContaUsuarioInvalidoException("Código de ativação inválido ou expirado.");
     }
 
     public void ativarConta() {

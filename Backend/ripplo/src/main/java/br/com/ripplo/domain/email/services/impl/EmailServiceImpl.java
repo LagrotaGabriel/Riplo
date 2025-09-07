@@ -1,5 +1,6 @@
 package br.com.ripplo.domain.email.services.impl;
 
+import br.com.ripplo.domain.email.exception.EmailException;
 import br.com.ripplo.domain.email.services.EmailService;
 import br.com.ripplo.domain.email.services.impl.utils.EmailServiceUtil;
 import br.com.ripplo.domain.email.utils.ConstantesEmail;
@@ -24,8 +25,6 @@ public class EmailServiceImpl implements EmailService {
 
     private final EmailServiceUtil emailServiceUtil;
     private final GeradorBodyHtmlEmail geradorBodyHtmlEmail;
-
-    // TODO LANÇAR EXCEPTIONS CUSTOMIZADAS
 
     @Async
     @Override
@@ -54,7 +53,7 @@ public class EmailServiceImpl implements EmailService {
             client.sendEmail(request);
         } catch (Exception ex) {
             log.error("Ocorreu um erro no envio do e-mail de ativacao de conta: {}", ex.getMessage());
-            throw new InternalError("Ocorreu um erro durante a tentativa de envio de e-mail de ativacao de conta");
+            throw new EmailException("Ocorreu um erro durante a tentativa de envio de e-mail de ativacao de conta");
         }
     }
 }
