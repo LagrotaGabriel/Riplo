@@ -3,7 +3,6 @@ package br.com.ripplo.domain.usuario.usecases.impl;
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.AtivacaoUsuarioInputRequest;
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.CadastroUsuarioInputRequest;
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.response.CadastroUsuarioInputResponse;
-import br.com.ripplo.adapters.usuario.input.cadastro.dto.response.enums.StatusCadastroUsuarioEnum;
 import br.com.ripplo.adapters.usuario.input.primeiroacesso.dto.request.PrimeiroAcessoUsuarioInputRequest;
 import br.com.ripplo.adapters.usuario.input.primeiroacesso.dto.response.PrimeiroAcessoUsuarioInputResponse;
 import br.com.ripplo.adapters.usuario.output.entity.UsuarioEntity;
@@ -14,8 +13,12 @@ import br.com.ripplo.domain.usuario.usecases.UsuarioUseCase;
 import br.com.ripplo.infrastructure.annotations.LogExecution;
 import br.com.ripplo.infrastructure.security.user.models.LoginUser;
 import br.com.ripplo.ports.usuario.output.UsuarioRepositoryOutputPort;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Optional;
+
+@Slf4j
 @LogExecution
 public class UsuarioUseCaseImpl implements UsuarioUseCase {
 
@@ -36,10 +39,11 @@ public class UsuarioUseCaseImpl implements UsuarioUseCase {
     @Transactional
     public CadastroUsuarioInputResponse cadastrarUsuario(CadastroUsuarioInputRequest request) {
 
-        // TODO SE EMAIL JÁ EXISTE E CONTA NÃO FOI ATIVADA, REENVIAR CÓDIGO DE ATIVAÇÃO E RETORNAR RESPONSE COM DADOS DO USUARIO
-        if (usuarioRepositoryOutputPort.existsByEmail(request.email())) {
-            // TODO LANÇAR CUSTOM EXCEPTION. LANÇAR LOG
-            throw new IllegalArgumentException("Já existe um usuário cadastrado com esse e-mail.");
+        Optional<UsuarioEntity> usuarioEntityOptional = usuarioRepositoryOutputPort.findByEmail(request.email());
+
+        if (usuarioEntityOptional.isPresent()) {
+            log.warn("Já existe um usuário cadastrado com este e-mail");
+            return usuarioMapper.toCadastroUsuarioInputResponseFromEntity(usuarioEntityOptional.get());
         }
 
         Usuario usuario = usuarioMapper.toDomainFromCadastroUsuarioInputRequest(request);
@@ -51,7 +55,7 @@ public class UsuarioUseCaseImpl implements UsuarioUseCase {
 
         emailService.enviarEmailAtivacaoConta(usuario.getNome(), usuario.getEmail(), ultimoCodigoDeAtivacaoAtivo);
 
-        return usuarioMapper.toCadastroUsuarioInputResponseFromEntity(usuarioPersistido, StatusCadastroUsuarioEnum.CRIADO_COM_SUCESSO);
+        return usuarioMapper.toCadastroUsuarioInputResponseFromEntity(usuarioPersistido);
     }
 
     @Override
@@ -105,11 +109,11 @@ public class UsuarioUseCaseImpl implements UsuarioUseCase {
                                                                            PrimeiroAcessoUsuarioInputRequest primeiroAcessoUsuarioInputRequest) {
 
         // TODO LANÇAR CUSTOM EXCEPTION. LANÇAR LOG
-        UsuarioEntity usuarioEntity =
-                usuarioRepositoryOutputPort.findById(usuarioSessao.getId())
-                        .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado para o id fornecido"));
-
-        Usuario usuario = usuarioMapper.toDomainFromEntity(usuarioEntity);
+        Usuario usuario =
+                usuarioMapper.toDomainFromEntity(
+                        usuarioRepositoryOutputPort.findById(usuarioSessao.getId())
+                                .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado para o id fornecido"))
+                );
 
         if (!usuario.isCadastroUsuarioAtivo()) {
             // TODO LANÇAR CUSTOM EXCEPTION. LANÇAR LOG
