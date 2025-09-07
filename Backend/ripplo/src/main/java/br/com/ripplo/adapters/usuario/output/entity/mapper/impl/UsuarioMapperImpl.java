@@ -4,7 +4,6 @@ import br.com.ripplo.adapters.conquista.output.entity.mapper.ConquistaMapper;
 import br.com.ripplo.adapters.metadiaria.output.entity.mapper.MetasDiariasMapper;
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.request.CadastroUsuarioInputRequest;
 import br.com.ripplo.adapters.usuario.input.cadastro.dto.response.CadastroUsuarioInputResponse;
-import br.com.ripplo.adapters.usuario.input.cadastro.dto.response.enums.StatusCadastroUsuarioEnum;
 import br.com.ripplo.adapters.usuario.output.entity.UsuarioEntity;
 import br.com.ripplo.adapters.usuario.output.entity.enums.StatusContaEnum;
 import br.com.ripplo.adapters.usuario.output.entity.mapper.AtivacaoCadastroMapper;
@@ -77,14 +76,13 @@ public class UsuarioMapperImpl implements UsuarioMapper {
     }
 
     @Override
-    public CadastroUsuarioInputResponse toCadastroUsuarioInputResponseFromEntity(UsuarioEntity usuarioPersistido,
-                                                                                 StatusCadastroUsuarioEnum statusCadastroUsuario) {
+    public CadastroUsuarioInputResponse toCadastroUsuarioInputResponseFromEntity(UsuarioEntity usuarioPersistido) {
 
         return new CadastroUsuarioInputResponse(
                 usuarioPersistido.getId(),
                 usuarioPersistido.getNome(),
                 usuarioPersistido.getEmail(),
-                statusCadastroUsuario
+                usuarioPersistido.getStatusConta()
         );
     }
 }

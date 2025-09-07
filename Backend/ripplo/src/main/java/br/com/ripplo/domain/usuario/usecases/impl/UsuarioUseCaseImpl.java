@@ -16,8 +16,6 @@ import br.com.ripplo.ports.usuario.output.UsuarioRepositoryOutputPort;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Optional;
-
 @Slf4j
 @LogExecution
 public class UsuarioUseCaseImpl implements UsuarioUseCase {
@@ -39,11 +37,9 @@ public class UsuarioUseCaseImpl implements UsuarioUseCase {
     @Transactional
     public CadastroUsuarioInputResponse cadastrarUsuario(CadastroUsuarioInputRequest request) {
 
-        Optional<UsuarioEntity> usuarioEntityOptional = usuarioRepositoryOutputPort.findByEmail(request.email());
-
-        if (usuarioEntityOptional.isPresent()) {
-            log.warn("Já existe um usuário cadastrado com este e-mail");
-            return usuarioMapper.toCadastroUsuarioInputResponseFromEntity(usuarioEntityOptional.get());
+        if (usuarioRepositoryOutputPort.existsByEmail(request.email())) {
+            // TODO LANÇAR CUSTOM EXCEPTION. LANÇAR LOG
+            return null;
         }
 
         Usuario usuario = usuarioMapper.toDomainFromCadastroUsuarioInputRequest(request);

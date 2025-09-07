@@ -7,6 +7,7 @@ import br.com.ripplo.adapters.usuario.input.cadastro.dto.response.CadastroUsuari
 import br.com.ripplo.domain.usuario.usecases.UsuarioUseCase;
 import br.com.ripplo.ports.usuario.input.cadastro.CadastroUsuarioInputPort;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -18,7 +19,7 @@ public class CadastroUsuarioInputAdapter implements CadastroUsuarioInputPort {
 
     @Override
     public ResponseEntity<CadastroUsuarioInputResponse> cadastrarUsuario(CadastroUsuarioInputRequest cadastroUsuarioInputRequest) {
-        return ResponseEntity.ok().body(usuarioUseCase.cadastrarUsuario(cadastroUsuarioInputRequest));
+        return ResponseEntity.status(HttpStatus.CREATED).body(usuarioUseCase.cadastrarUsuario(cadastroUsuarioInputRequest));
     }
 
     @Override
