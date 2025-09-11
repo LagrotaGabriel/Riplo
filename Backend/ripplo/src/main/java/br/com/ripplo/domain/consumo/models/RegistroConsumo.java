@@ -5,9 +5,9 @@ import java.util.UUID;
 
 public class RegistroConsumo {
 
-    private UUID id;
-    private LocalDateTime dataHoraCadastro;
-    private Double quantidadeConsumida;
+    private final UUID id;
+    private final LocalDateTime dataHoraCadastro;
+    private final Double quantidadeConsumida;
 
     public RegistroConsumo(UUID id,
                            LocalDateTime dataHoraCadastro,
@@ -22,23 +22,12 @@ public class RegistroConsumo {
         return id;
     }
 
-    public void setId(UUID id) {
-        this.id = id;
-    }
-
     public LocalDateTime getDataHoraCadastro() {
         return dataHoraCadastro;
-    }
-
-    public void setDataHoraCadastro(LocalDateTime dataHoraCadastro) {
-        this.dataHoraCadastro = dataHoraCadastro;
     }
 
     public Double getQuantidadeConsumida() {
         return quantidadeConsumida;
     }
 
-    public void setQuantidadeConsumida(Double quantidadeConsumida) {
-        this.quantidadeConsumida = quantidadeConsumida;
-    }
 }
