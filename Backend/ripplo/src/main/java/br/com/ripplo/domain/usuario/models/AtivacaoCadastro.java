@@ -77,31 +77,16 @@ public class AtivacaoCadastro {
         return id;
     }
 
-    public void setId(UUID id) {
-        this.id = id;
-    }
-
     public LocalDateTime getDataHoraAtivacao() {
         return dataHoraAtivacao;
-    }
-
-    public void setDataHoraAtivacao(LocalDateTime dataHoraAtivacao) {
-        this.dataHoraAtivacao = dataHoraAtivacao;
     }
 
     public Boolean getAtivado() {
         return isAtivado;
     }
 
-    public void setAtivado(Boolean ativado) {
-        isAtivado = ativado;
-    }
-
     public List<CodigoAtivacao> getCodigosAtivacao() {
         return codigosAtivacao;
     }
 
-    public void setCodigosAtivacao(List<CodigoAtivacao> codigosAtivacao) {
-        this.codigosAtivacao = codigosAtivacao;
-    }
 }
