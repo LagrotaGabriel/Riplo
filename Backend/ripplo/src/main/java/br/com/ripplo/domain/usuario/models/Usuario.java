@@ -13,16 +13,16 @@ import java.util.UUID;
 
 public class Usuario {
 
-    private UUID id;
+    private final UUID id;
     private LocalDateTime dataHoraCadastro;
-    private String nome;
-    private String email;
+    private final String nome;
+    private final String email;
     private String senha;
     private StatusContaEnum statusConta;
     private PreferenciasUsuario preferencias;
     private AtivacaoCadastro ativacaoCadastro;
-    private List<MetaDiaria> metasDiarias;
-    private List<Conquista> conquistas;
+    private final List<MetaDiaria> metasDiarias;
+    private final List<Conquista> conquistas;
 
     public Usuario(UUID id,
                    LocalDateTime dataHoraCadastro,
@@ -106,33 +106,18 @@ public class Usuario {
         return id;
     }
 
-    public void setId(UUID id) {
-        this.id = id;
-    }
-
     public LocalDateTime getDataHoraCadastro() {
         return dataHoraCadastro;
-    }
-
-    public void setDataHoraCadastro(LocalDateTime dataHoraCadastro) {
-        this.dataHoraCadastro = dataHoraCadastro;
     }
 
     public String getNome() {
         return nome;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
     public String getEmail() {
         return email;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
 
     public String getSenha() {
         return senha;
@@ -146,39 +131,19 @@ public class Usuario {
         return statusConta;
     }
 
-    public void setStatusConta(StatusContaEnum statusConta) {
-        this.statusConta = statusConta;
-    }
-
     public PreferenciasUsuario getPreferencias() {
         return preferencias;
-    }
-
-    public void setPreferencias(PreferenciasUsuario preferencias) {
-        this.preferencias = preferencias;
     }
 
     public AtivacaoCadastro getAtivacaoCadastro() {
         return ativacaoCadastro;
     }
 
-    public void setAtivacaoCadastro(AtivacaoCadastro ativacaoCadastro) {
-        this.ativacaoCadastro = ativacaoCadastro;
-    }
-
     public List<MetaDiaria> getMetasDiarias() {
         return metasDiarias;
     }
 
-    public void setMetasDiarias(List<MetaDiaria> metasDiarias) {
-        this.metasDiarias = metasDiarias;
-    }
-
     public List<Conquista> getConquistas() {
         return conquistas;
-    }
-
-    public void setConquistas(List<Conquista> conquistas) {
-        this.conquistas = conquistas;
     }
 }
