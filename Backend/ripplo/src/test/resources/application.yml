@@ -1,0 +1,81 @@
+spring:
+  application:
+    name: Riplo
+
+  # Database connection
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # Database (JPA)
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  # H2 Console
+  h2:
+    console:
+      path: /h2
+      enabled: true
+
+  # Flyway
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baselineVersion: 1
+
+# Swagger
+springdoc:
+  swagger-ui:
+    disable-swagger-default-url: true
+    path: /documentacao-api
+    operationsSorter: method
+    tagsSorter: alpha
+
+# Security
+jwt:
+  secret: 123456
+
+# Actuator
+management:
+  endpoints:
+    enabled-by-default: false
+    web:
+      base-path: /
+      exposure:
+        include: health
+  endpoint:
+    health:
+      enabled: true
+      group:
+        liveness:
+          include: livenessState, ping
+        readiness:
+          include: readinessState, ping
+      show-details: "NEVER"
+      probes:
+        enabled: true
+  health:
+    ping:
+      enabled: true
+    diskspace:
+      enabled: false
+    livenessState:
+      enabled: true
+    readinessState:
+      enabled: true
+
+URL_FRONT: http://localhost:4201
+
+# Properties do Amazon SES
+SES_ACCESS: 123456
+SES_SECRET: SES_SECRET
+EMAIL_RIPLO_SES: email@gmail.com
