@@ -33,7 +33,7 @@ public class CodigoAtivacaoMock {
                 new CodigoAtivacao(
                         this.codigoAtivacao.getId(),
                         dataHoraEmissao,
-                        this.codigoAtivacao.getDataHoraExpiracao(),
+                        dataHoraEmissao.plusHours(1L),
                         this.codigoAtivacao.getCodigoAtivacao()
                 );
 

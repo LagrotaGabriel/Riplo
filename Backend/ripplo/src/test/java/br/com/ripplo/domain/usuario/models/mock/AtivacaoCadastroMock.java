@@ -28,6 +28,19 @@ public class AtivacaoCadastroMock {
         return builder;
     }
 
+    public AtivacaoCadastroMock semCadastroAtivo() {
+
+        this.ativacaoCadastro =
+                new AtivacaoCadastro(
+                        this.ativacaoCadastro.getId(),
+                        this.ativacaoCadastro.getDataHoraAtivacao(),
+                        false,
+                        List.of(CodigoAtivacaoMock.builder().comDataHoraEmissaoCustomizado(LocalDateTime.now()).build())
+                );
+
+        return this;
+    }
+
     public AtivacaoCadastro build() {
         return ativacaoCadastro;
     }

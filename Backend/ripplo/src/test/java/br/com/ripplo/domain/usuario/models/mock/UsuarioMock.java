@@ -25,7 +25,7 @@ public class UsuarioMock {
                 "João Silva",
                 "joao.silva@example.com",
                 "senha123",
-                StatusContaEnum.CRIADA_SEM_VERIFICACAO_EMAIL,
+                StatusContaEnum.VERIFICADA_SEM_PREENCHIMENTO_PREFERENCIAS,
                 new PreferenciasUsuario(),
                 AtivacaoCadastroMock.builder().build(),
                 new ArrayList<>(),
@@ -33,6 +33,42 @@ public class UsuarioMock {
         );
 
         return builder;
+    }
+
+    public UsuarioMock semPreferencias() {
+
+        this.usuario = new Usuario(
+                this.usuario.getId(),
+                this.usuario.getDataHoraCadastro(),
+                this.usuario.getNome(),
+                this.usuario.getEmail(),
+                this.usuario.getSenha(),
+                StatusContaEnum.VERIFICADA_SEM_PREENCHIMENTO_PREFERENCIAS,
+                null,
+                this.usuario.getAtivacaoCadastro(),
+                this.usuario.getMetasDiarias(),
+                this.usuario.getConquistas()
+        );
+
+        return this;
+    }
+
+    public UsuarioMock comCadastroInativo() {
+
+        this.usuario = new Usuario(
+                this.usuario.getId(),
+                this.usuario.getDataHoraCadastro(),
+                this.usuario.getNome(),
+                this.usuario.getEmail(),
+                this.usuario.getSenha(),
+                StatusContaEnum.CRIADA_SEM_VERIFICACAO_EMAIL,
+                null,
+                AtivacaoCadastroMock.builder().semCadastroAtivo().build(),
+                this.usuario.getMetasDiarias(),
+                this.usuario.getConquistas()
+        );
+
+        return this;
     }
 
     public Usuario build() {
