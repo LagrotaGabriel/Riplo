@@ -56,7 +56,7 @@ public class PreferenciasUsuario {
         calculaMetaDiariaSugerida();
     }
 
-    private void calculaMetaDiariaSugerida() {
+    public void calculaMetaDiariaSugerida() {
 
         if (this.peso == null || this.idade == null || this.sexo == null || this.atividadeFisica == null) {
             throw new IllegalArgumentException("Todos os campos necessários para o cálculo devem estar preenchidos.");
@@ -71,7 +71,7 @@ public class PreferenciasUsuario {
         this.metaDiariaSugerida = metaBase;
     }
 
-    private Double obtemFatorAjustePorIdade(Integer idade) {
+    public Double obtemFatorAjustePorIdade(Integer idade) {
         if (idade < 30) return 1.0;
         else if (idade <= 55) return 0.95;
         else return 0.90;
@@ -81,71 +81,35 @@ public class PreferenciasUsuario {
         return id;
     }
 
-    public void setId(UUID id) {
-        this.id = id;
-    }
-
     public String getHoraInicioDia() {
         return horaInicioDia;
-    }
-
-    public void setHoraInicioDia(String horaInicioDia) {
-        this.horaInicioDia = horaInicioDia;
     }
 
     public String getHoraTerminoDia() {
         return horaTerminoDia;
     }
 
-    public void setHoraTerminoDia(String horaTerminoDia) {
-        this.horaTerminoDia = horaTerminoDia;
-    }
-
     public Double getPeso() {
         return peso;
-    }
-
-    public void setPeso(Double peso) {
-        this.peso = peso;
     }
 
     public Integer getIdade() {
         return idade;
     }
 
-    public void setIdade(Integer idade) {
-        this.idade = idade;
-    }
-
     public Double getMetaDiariaSugerida() {
         return metaDiariaSugerida;
-    }
-
-    public void setMetaDiariaSugerida(Double metaDiariaSugerida) {
-        this.metaDiariaSugerida = metaDiariaSugerida;
     }
 
     public SexoEnum getSexo() {
         return sexo;
     }
 
-    public void setSexo(SexoEnum sexo) {
-        this.sexo = sexo;
-    }
-
     public AtividadeFisicaEnum getAtividadeFisica() {
         return atividadeFisica;
     }
 
-    public void setAtividadeFisica(AtividadeFisicaEnum atividadeFisica) {
-        this.atividadeFisica = atividadeFisica;
-    }
-
     public UnidadeMedidaLiquidoEnum getUnidadeMedidaLiquido() {
         return unidadeMedidaLiquido;
-    }
-
-    public void setUnidadeMedidaLiquido(UnidadeMedidaLiquidoEnum unidadeMedidaLiquido) {
-        this.unidadeMedidaLiquido = unidadeMedidaLiquido;
     }
 }
