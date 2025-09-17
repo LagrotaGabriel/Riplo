@@ -6,7 +6,7 @@ on:
       - develop
       - "feature/*"
     paths:
-      - "backend/**"
+      - "**"
       - ".github/workflows/**"
 
 jobs:
@@ -26,19 +26,15 @@ jobs:
           cache: maven
 
       - name: ⚙️ Maven build
-        working-directory: ./backend
         run: mvn clean install -DskipTests
 
       - name: 🔍 Run tests with JaCoCo coverage
-        working-directory: ./backend
         run: mvn test
 
       - name: 📊 Generate JaCoCo coverage report
-        working-directory: ./backend
         run: mvn jacoco:report
 
       - name: 🚨 Verify minimal test coverage required
-        working-directory: ./backend
         run: mvn clean verify
 
   docker-build:
@@ -51,7 +47,7 @@ jobs:
 
     env:
       COMPONENT: myapp
-      CONTEXT: backend
+      CONTEXT: .
       ENV: dev
       VERSION: ${{ github.sha }}
 
@@ -67,7 +63,6 @@ jobs:
           cache: maven
 
       - name: ⚙️ Maven build
-        working-directory: ./backend
         run: mvn clean install -DskipTests
 
       - name: 🔐 Login to GitHub Packages
@@ -83,7 +78,7 @@ jobs:
           IMAGE_NAME="${COMPONENT}-${CONTEXT}"
           FULL_IMAGE_NAME="ghcr.io/${ACTOR_LOWER}/${IMAGE_NAME}:${ENV}-${VERSION}"
           echo "Building image: $FULL_IMAGE_NAME"
-          docker build -f ./backend/Dockerfile -t $FULL_IMAGE_NAME ./backend
+          docker build -f ./Dockerfile -t $FULL_IMAGE_NAME .
 
       - name: 📦 Push Docker Image
         run: |
