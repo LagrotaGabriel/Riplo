@@ -9,8 +9,6 @@ public class RipploApplication {
 	// TODO CRIAR README.md
 	// TODO APARTAR FUNCIONALIDADES DO USUARIO ENTRE SUBMODULOS
 	// TODO IMPLEMENTAR TESTES DE INTEGRAÇÃO
-	// TODO DOCKERIZAR APLICAÇÃO
-	// TODO IMPLEMENTAR CI CD
 
 	public static void main(String[] args) {
 		SpringApplication.run(RipploApplication.class, args);
