@@ -1,0 +1,52 @@
+version: "3.8"
+
+services:
+
+  # Microsserviços
+  riplo:
+    container_name: riplo
+    image: gabriellagrota/riplo:latest
+    restart: always
+    build:
+      context: .
+    environment:
+      TZ: America/Sao_Paulo
+      DB_URL: ${DB_URL}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      SES_ACCESS: ${SES_ACCESS}
+      SES_SECRET: ${SES_SECRET}
+      EMAIL_RIPLO_SES: ${EMAIL_RIPLO_SES}
+      URL_FRONTEND: ${URL_FRONTEND}
+    ports:
+      - "8080:8080"
+    command: mvn spring-boot:run
+    depends_on:
+      - riplo-db
+    networks:
+      - app-network
+
+  # Bancos de Dados PostgreSQL
+  riplo-db:
+    image: postgres:15
+    container_name: riplo-db
+    restart: always
+    environment:
+      POSTGRES_DB: riplo
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    networks:
+      - app-network
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  pgdata:
+    driver: local

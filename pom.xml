@@ -163,7 +163,7 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
-					<mainClass>orb.com.backend.OrbApplication</mainClass>
+					<mainClass>br.com.ripplo.RipploApplication</mainClass>
 					<layout>JAR</layout>
 				</configuration>
 			</plugin>
