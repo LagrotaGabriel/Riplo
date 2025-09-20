@@ -1,7 +1,7 @@
 -- V6__create_metadiaria_table.sql
 CREATE TABLE tb_riplo_metadiaria (
     cod_metadiaria_mtd UUID PRIMARY KEY NOT NULL,
-    dt_data_mtd DATE NOT NULL,
+    dt_data_mtd DATE NOT NULL UNIQUE,
     dbl_quantidadealvo_mtd DOUBLE PRECISION NOT NULL,
     dbl_quantidadeatual_mtd DOUBLE PRECISION NOT NULL
 );
