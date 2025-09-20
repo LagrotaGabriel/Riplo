@@ -1,0 +1,10 @@
+package br.com.ripplo.adapters.consumo.input.dto.response;
+
+public record RegistroConsumoInputResponse(
+        Double quantidadeConsumidaAgora,
+        Double quantidadeConsumidaNoDia,
+        Double quantidadeRestante,
+        Double porcentagemConsumida,
+        Boolean atingiuMetaDiaria
+) {
+}
