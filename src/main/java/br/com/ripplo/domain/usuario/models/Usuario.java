@@ -3,12 +3,16 @@ package br.com.ripplo.domain.usuario.models;
 import br.com.ripplo.adapters.usuario.input.primeiroacesso.dto.request.PrimeiroAcessoUsuarioInputRequest;
 import br.com.ripplo.adapters.usuario.output.entity.enums.StatusContaEnum;
 import br.com.ripplo.domain.conquista.models.Conquista;
+import br.com.ripplo.domain.consumo.models.RegistroConsumo;
 import br.com.ripplo.domain.metadiaria.models.MetaDiaria;
 import br.com.ripplo.domain.usuario.exception.CodigoAtivacaoContaUsuarioInvalidoException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 public class Usuario {
@@ -43,8 +47,8 @@ public class Usuario {
         this.statusConta = statusConta;
         this.preferencias = preferencias;
         this.ativacaoCadastro = ativacaoCadastro;
-        this.metasDiarias = metasDiarias;
-        this.conquistas = conquistas;
+        this.metasDiarias = metasDiarias != null ? new ArrayList<>(metasDiarias) : new ArrayList<>();
+        this.conquistas = conquistas != null ? new ArrayList<>(conquistas) : new ArrayList<>();
     }
 
     public void popularNovoUsuario() {
@@ -100,6 +104,31 @@ public class Usuario {
         this.preferencias.popularObjeto(primeiroAcessoUsuarioInputRequest);
 
         this.statusConta = StatusContaEnum.ATIVA;
+    }
+
+    public MetaDiaria obtemMetaDiaria() {
+
+        return this.metasDiarias.stream()
+                .filter(metaDiaria -> Objects.equals(metaDiaria.getData(), LocalDate.now()))
+                .findFirst()
+                .orElse(null);
+    }
+
+    public void geraNovaMetaDiaria() {
+        MetaDiaria novaMetaDiaria = new MetaDiaria(this.preferencias);
+        this.metasDiarias.add(novaMetaDiaria);
+    }
+
+    public void adicionaRegistroConsumo(RegistroConsumo registroConsumo) {
+
+        MetaDiaria metaDiaria = this.obtemMetaDiaria();
+
+        if (metaDiaria == null) {
+            this.geraNovaMetaDiaria();
+            metaDiaria = this.obtemMetaDiaria();
+        }
+
+        metaDiaria.adicionaRegistroConsumo(registroConsumo);
     }
 
     public UUID getId() {
