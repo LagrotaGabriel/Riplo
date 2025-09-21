@@ -7,7 +7,7 @@ import br.com.ripplo.domain.usuario.models.PreferenciasUsuario;
 
 import java.util.UUID;
 
-class PreferenciasUsuarioMock {
+public class PreferenciasUsuarioMock {
 
     private PreferenciasUsuario preferenciasUsuario;
 

@@ -26,7 +26,7 @@ public class MetaDiariaEntity {
     private UUID id;
 
     @Comment("Data da meta diária")
-    @Column(name = "dt_data_mtd", nullable = false, updatable = false)
+    @Column(name = "dt_data_mtd", nullable = false, updatable = false, unique = true)
     private LocalDate data;
 
     @Comment("Quantidade alvo de água para o dia")

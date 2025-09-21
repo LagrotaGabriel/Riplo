@@ -1,10 +1,14 @@
 package br.com.ripplo.adapters.consumo.output.entity.mapper.impl;
 
+import br.com.ripplo.adapters.consumo.input.dto.request.RegistroConsumoInputRequest;
+import br.com.ripplo.adapters.consumo.input.dto.response.RegistroConsumoInputResponse;
 import br.com.ripplo.adapters.consumo.output.entity.RegistroConsumoEntity;
 import br.com.ripplo.adapters.consumo.output.entity.mapper.RegistroConsumoMapper;
 import br.com.ripplo.domain.consumo.models.RegistroConsumo;
+import br.com.ripplo.domain.metadiaria.models.MetaDiaria;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Component
@@ -51,6 +55,43 @@ public class RegistroConsumoMapperImpl implements RegistroConsumoMapper {
                 registroConsumoEntity.getId(),
                 registroConsumoEntity.getDataHoraCadastro(),
                 registroConsumoEntity.getQuantidadeConsumida()
+        );
+    }
+
+    @Override
+    public RegistroConsumo toDomainFromRegistroConsumoInputRequest(RegistroConsumoInputRequest registroConsumoInputRequest) {
+
+        if (registroConsumoInputRequest == null) return null;
+
+        return new RegistroConsumo(
+                null,
+                LocalDateTime.now(),
+                registroConsumoInputRequest.quantidadeConsumida()
+        );
+    }
+
+    @Override
+    public RegistroConsumoInputResponse toRegistroConsumoInputResponseFromDomain(RegistroConsumo registroConsumo,
+                                                                                 MetaDiaria metaDiaria) {
+
+        if (metaDiaria == null) return null;
+
+        double quantidadeRestante =
+                (metaDiaria.getQuantidadeAlvo() - metaDiaria.getQuantidadeAtual()) < 0
+                        ? 0
+                        : (metaDiaria.getQuantidadeAlvo() - metaDiaria.getQuantidadeAtual());
+
+        Double percentualAtingido =
+                (((metaDiaria.getQuantidadeAtual() / metaDiaria.getQuantidadeAlvo()) * 100) > 100)
+                        ? 100
+                        : ((metaDiaria.getQuantidadeAtual() / metaDiaria.getQuantidadeAlvo()) * 100);
+
+        return new RegistroConsumoInputResponse(
+                registroConsumo.getQuantidadeConsumida(),
+                metaDiaria.getQuantidadeAtual(),
+                quantidadeRestante,
+                percentualAtingido,
+                (quantidadeRestante <= 0)
         );
     }
 }
