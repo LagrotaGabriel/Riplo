@@ -1,6 +1,7 @@
 package br.com.ripplo.adapters.metadiaria.output.entity.mapper.impl;
 
 import br.com.ripplo.adapters.consumo.output.entity.mapper.RegistroConsumoMapper;
+import br.com.ripplo.adapters.metadiaria.input.dto.response.MetaDiariaInputResponse;
 import br.com.ripplo.adapters.metadiaria.output.entity.MetaDiariaEntity;
 import br.com.ripplo.domain.metadiaria.models.MetaDiaria;
 import org.junit.jupiter.api.BeforeEach;
@@ -142,5 +143,78 @@ class MetasDiariasMapperImplTest {
     void deveRetornarNullAoMapearMetaDiariaEntityNulaParaMetaDiaria() {
 
         assertNull(mapper.toDomainFromEntity(null), "Resultado deve ser nulo");
+    }
+
+    @Test
+    @DisplayName("Deve mapear MetaDiaria para MetaDiariaInputResponse com valores válidos")
+    void deveMapearMetaDiariaParaMetaDiariaInputResponseComValoresValidos() {
+
+        // Dados de entrada
+        MetaDiaria metaDiaria = new MetaDiaria(UUID.randomUUID(), null, 1000.0, 700.0, null);
+
+        // Ação
+        MetaDiariaInputResponse resultado = mapper.toMetaDiariaInputResponseFromDomain(metaDiaria);
+
+        // Verificações
+        assertNotNull(resultado, "Resultado não deve ser nulo");
+        assertEquals(1000.0, resultado.metaDoDia(), "Meta do dia deve ser igual ao esperado");
+        assertEquals(700.0, resultado.quantidadeIngerida(), "Quantidade ingerida deve ser igual ao esperado");
+        assertEquals(70.0, resultado.percentualAtingido(), "Percentual atingido deve ser igual ao esperado");
+    }
+
+    @Test
+    @DisplayName("Deve retornar null ao mapear MetaDiaria nula para MetaDiariaInputResponse")
+    void deveRetornarNullAoMapearMetaDiariaNulaParaMetaDiariaInputResponse() {
+
+        // Ação
+        MetaDiariaInputResponse resultado = mapper.toMetaDiariaInputResponseFromDomain(null);
+
+        // Verificações
+        assertNull(resultado, "Resultado deve ser nulo");
+    }
+
+    @Test
+    @DisplayName("Deve calcular percentual atingido como 0 quando quantidade atual for 0")
+    void deveCalcularPercentualAtingidoComoZeroQuandoQuantidadeAtualForZero() {
+
+        // Dados de entrada
+        MetaDiaria metaDiaria = new MetaDiaria(UUID.randomUUID(), null, 1000.0, 0.0, null);
+
+        // Ação
+        MetaDiariaInputResponse resultado = mapper.toMetaDiariaInputResponseFromDomain(metaDiaria);
+
+        // Verificações
+        assertNotNull(resultado, "Resultado não deve ser nulo");
+        assertEquals(0.0, resultado.percentualAtingido(), "Percentual atingido deve ser igual a 0");
+    }
+
+    @Test
+    @DisplayName("Deve calcular percentual atingido como 100 quando quantidade atual for igual à meta")
+    void deveCalcularPercentualAtingidoComoCemQuandoQuantidadeAtualForIgualAMeta() {
+
+        // Dados de entrada
+        MetaDiaria metaDiaria = new MetaDiaria(UUID.randomUUID(), null, 1000.0, 1000.0, null);
+
+        // Ação
+        MetaDiariaInputResponse resultado = mapper.toMetaDiariaInputResponseFromDomain(metaDiaria);
+
+        // Verificações
+        assertNotNull(resultado, "Resultado não deve ser nulo");
+        assertEquals(100.0, resultado.percentualAtingido(), "Percentual atingido deve ser igual a 100");
+    }
+
+    @Test
+    @DisplayName("Deve calcular percentual atingido corretamente quando quantidade atual exceder a meta")
+    void deveCalcularPercentualAtingidoCorretamenteQuandoQuantidadeAtualExcederMeta() {
+
+        // Dados de entrada
+        MetaDiaria metaDiaria = new MetaDiaria(UUID.randomUUID(), null, 1000.0, 1200.0, null);
+
+        // Ação
+        MetaDiariaInputResponse resultado = mapper.toMetaDiariaInputResponseFromDomain(metaDiaria);
+
+        // Verificações
+        assertNotNull(resultado, "Resultado não deve ser nulo");
+        assertEquals(120.0, resultado.percentualAtingido(), "Percentual atingido deve ser igual a 120");
     }
 }
