@@ -1,5 +1,6 @@
 package br.com.ripplo.adapters.metadiaria.output.entity.mapper;
 
+import br.com.ripplo.adapters.metadiaria.input.dto.response.MetaDiariaInputResponse;
 import br.com.ripplo.adapters.metadiaria.output.entity.MetaDiariaEntity;
 import br.com.ripplo.domain.metadiaria.models.MetaDiaria;
 
@@ -14,4 +15,6 @@ public interface MetasDiariasMapper {
     List<MetaDiaria> toDomainListFromEntityList(List<MetaDiariaEntity> metasDiarias);
 
     MetaDiaria toDomainFromEntity(MetaDiariaEntity metaDiaria);
+
+    MetaDiariaInputResponse toMetaDiariaInputResponseFromDomain(MetaDiaria metaDiaria);
 }
