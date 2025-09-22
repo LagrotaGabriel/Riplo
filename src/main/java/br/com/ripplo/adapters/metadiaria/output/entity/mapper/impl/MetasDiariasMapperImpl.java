@@ -1,6 +1,7 @@
 package br.com.ripplo.adapters.metadiaria.output.entity.mapper.impl;
 
 import br.com.ripplo.adapters.consumo.output.entity.mapper.RegistroConsumoMapper;
+import br.com.ripplo.adapters.metadiaria.input.dto.response.MetaDiariaInputResponse;
 import br.com.ripplo.adapters.metadiaria.output.entity.MetaDiariaEntity;
 import br.com.ripplo.adapters.metadiaria.output.entity.mapper.MetasDiariasMapper;
 import br.com.ripplo.domain.metadiaria.models.MetaDiaria;
@@ -61,6 +62,20 @@ public class MetasDiariasMapperImpl implements MetasDiariasMapper {
                 metaDiaria.getQuantidadeAlvo(),
                 metaDiaria.getQuantidadeAtual(),
                 registroConsumoMapper.toDomainListFromEntityList(metaDiaria.getRegistrosConsumo())
+        );
+    }
+
+    @Override
+    public MetaDiariaInputResponse toMetaDiariaInputResponseFromDomain(MetaDiaria metaDiaria) {
+
+        if (metaDiaria == null) return null;
+
+        Double percentualAtingido = (metaDiaria.getQuantidadeAtual() / metaDiaria.getQuantidadeAlvo()) * 100;
+
+        return new MetaDiariaInputResponse(
+                metaDiaria.getQuantidadeAlvo(),
+                metaDiaria.getQuantidadeAtual(),
+                percentualAtingido
         );
     }
 }
