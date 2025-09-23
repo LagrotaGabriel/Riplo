@@ -3,15 +3,15 @@ package br.com.ripplo.domain.consumo.models;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-public class RegistroConsumo {
+public class Consumo {
 
     private final UUID id;
     private final LocalDateTime dataHoraCadastro;
     private final Double quantidadeConsumida;
 
-    public RegistroConsumo(UUID id,
-                           LocalDateTime dataHoraCadastro,
-                           Double quantidadeConsumida) {
+    public Consumo(UUID id,
+                   LocalDateTime dataHoraCadastro,
+                   Double quantidadeConsumida) {
 
         this.id = id;
         this.dataHoraCadastro = dataHoraCadastro;

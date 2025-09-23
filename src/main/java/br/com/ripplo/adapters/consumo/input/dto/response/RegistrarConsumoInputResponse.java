@@ -1,6 +1,6 @@
 package br.com.ripplo.adapters.consumo.input.dto.response;
 
-public record RegistroConsumoInputResponse(
+public record RegistrarConsumoInputResponse(
         Double quantidadeConsumidaAgora,
         Double quantidadeConsumidaNoDia,
         Double quantidadeRestante,

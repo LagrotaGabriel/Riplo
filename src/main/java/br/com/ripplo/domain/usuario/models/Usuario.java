@@ -3,7 +3,7 @@ package br.com.ripplo.domain.usuario.models;
 import br.com.ripplo.adapters.usuario.input.primeiroacesso.dto.request.PrimeiroAcessoUsuarioInputRequest;
 import br.com.ripplo.adapters.usuario.output.entity.enums.StatusContaEnum;
 import br.com.ripplo.domain.conquista.models.Conquista;
-import br.com.ripplo.domain.consumo.models.RegistroConsumo;
+import br.com.ripplo.domain.consumo.models.Consumo;
 import br.com.ripplo.domain.metadiaria.models.MetaDiaria;
 import br.com.ripplo.domain.usuario.exception.CodigoAtivacaoContaUsuarioInvalidoException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -119,7 +119,7 @@ public class Usuario {
         this.metasDiarias.add(novaMetaDiaria);
     }
 
-    public void adicionaRegistroConsumo(RegistroConsumo registroConsumo) {
+    public void registrarNovoConsumo(Consumo consumo) {
 
         MetaDiaria metaDiaria = this.obtemMetaDiaria();
 
@@ -128,7 +128,7 @@ public class Usuario {
             metaDiaria = this.obtemMetaDiaria();
         }
 
-        metaDiaria.adicionaRegistroConsumo(registroConsumo);
+        metaDiaria.registrarNovoConsumo(consumo);
     }
 
     public UUID getId() {

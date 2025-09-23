@@ -6,8 +6,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-@DisplayName("DTO: RegistroConsumoInputResponse")
-public class RegistroConsumoInputResponseTest {
+@DisplayName("DTO: RegistrarConsumoInputResponse")
+public class ConsumoInputResponseTest {
 
     @Test
     @DisplayName("Deve criar objeto com valores fornecidos")
@@ -21,7 +21,7 @@ public class RegistroConsumoInputResponseTest {
         Boolean atingiuMetaDiariaEsperada = true;
 
         // Ação
-        RegistroConsumoInputResponse response = new RegistroConsumoInputResponse(
+        RegistrarConsumoInputResponse response = new RegistrarConsumoInputResponse(
                 quantidadeConsumidaAgoraEsperada,
                 quantidadeConsumidaNoDiaEsperada,
                 quantidadeRestanteEsperada,

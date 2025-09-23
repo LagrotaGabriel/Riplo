@@ -1,6 +1,6 @@
 package br.com.ripplo.adapters.metadiaria.output.entity;
 
-import br.com.ripplo.adapters.consumo.output.entity.RegistroConsumoEntity;
+import br.com.ripplo.adapters.consumo.output.entity.ConsumoEntity;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.Comment;
@@ -38,11 +38,11 @@ public class MetaDiariaEntity {
     private Double quantidadeAtual;
 
     @JoinTable(
-            name = "tb_riplo_metadiaria_registrosconsumo",
+            name = "tb_riplo_metadiaria_consumos",
             joinColumns = @JoinColumn(name = "cod_metadiaria_mtd"),
-            inverseJoinColumns = @JoinColumn(name = "cod_registroconsumo_rgc")
+            inverseJoinColumns = @JoinColumn(name = "cod_consumo_cns")
     )
     @Comment("Registros de consumo de água do usuário")
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<RegistroConsumoEntity> registrosConsumo = new ArrayList<>();
+    private List<ConsumoEntity> consumos = new ArrayList<>();
 }

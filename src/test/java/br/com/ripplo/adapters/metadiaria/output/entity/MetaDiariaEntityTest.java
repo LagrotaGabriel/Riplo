@@ -1,6 +1,6 @@
 package br.com.ripplo.adapters.metadiaria.output.entity;
 
-import br.com.ripplo.adapters.consumo.output.entity.RegistroConsumoEntity;
+import br.com.ripplo.adapters.consumo.output.entity.ConsumoEntity;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -24,7 +24,7 @@ class MetaDiariaEntityTest {
         LocalDate dataEsperada = LocalDate.of(2025, 9, 11);
         Double quantidadeAlvoEsperada = 2000.0;
         Double quantidadeAtualEsperada = 500.0;
-        List<RegistroConsumoEntity> registrosConsumoEsperados = new ArrayList<>();
+        List<ConsumoEntity> consumosEsperados = new ArrayList<>();
 
         // Ação
         MetaDiariaEntity metaDiariaEntity = new MetaDiariaEntity(
@@ -32,7 +32,7 @@ class MetaDiariaEntityTest {
                 dataEsperada,
                 quantidadeAlvoEsperada,
                 quantidadeAtualEsperada,
-                registrosConsumoEsperados
+                consumosEsperados
         );
 
         // Verificações
@@ -41,7 +41,7 @@ class MetaDiariaEntityTest {
         assertEquals(dataEsperada, metaDiariaEntity.getData(), "Data deve ser igual ao esperado");
         assertEquals(quantidadeAlvoEsperada, metaDiariaEntity.getQuantidadeAlvo(), "Quantidade alvo deve ser igual ao esperado");
         assertEquals(quantidadeAtualEsperada, metaDiariaEntity.getQuantidadeAtual(), "Quantidade atual deve ser igual ao esperado");
-        assertEquals(registrosConsumoEsperados, metaDiariaEntity.getRegistrosConsumo(), "Registros de consumo devem ser iguais ao esperado");
+        assertEquals(consumosEsperados, metaDiariaEntity.getConsumos(), "Registros de consumo devem ser iguais ao esperado");
     }
 
     @Test
@@ -53,7 +53,7 @@ class MetaDiariaEntityTest {
         LocalDate dataEsperada = LocalDate.now();
         Double quantidadeAlvoEsperada = 2500.0;
         Double quantidadeAtualEsperada = 1000.0;
-        List<RegistroConsumoEntity> registrosConsumoEsperados = new ArrayList<>();
+        List<ConsumoEntity> consumosEsperados = new ArrayList<>();
 
         // Ação
         MetaDiariaEntity metaDiariaEntity = new MetaDiariaEntity();
@@ -61,14 +61,14 @@ class MetaDiariaEntityTest {
         metaDiariaEntity.setData(dataEsperada);
         metaDiariaEntity.setQuantidadeAlvo(quantidadeAlvoEsperada);
         metaDiariaEntity.setQuantidadeAtual(quantidadeAtualEsperada);
-        metaDiariaEntity.setRegistrosConsumo(registrosConsumoEsperados);
+        metaDiariaEntity.setConsumos(consumosEsperados);
 
         // Verificações
         assertEquals(idEsperado, metaDiariaEntity.getId(), "ID deve ser igual ao esperado");
         assertEquals(dataEsperada, metaDiariaEntity.getData(), "Data deve ser igual ao esperado");
         assertEquals(quantidadeAlvoEsperada, metaDiariaEntity.getQuantidadeAlvo(), "Quantidade alvo deve ser igual ao esperado");
         assertEquals(quantidadeAtualEsperada, metaDiariaEntity.getQuantidadeAtual(), "Quantidade atual deve ser igual ao esperado");
-        assertEquals(registrosConsumoEsperados, metaDiariaEntity.getRegistrosConsumo(), "Registros de consumo devem ser iguais ao esperado");
+        assertEquals(consumosEsperados, metaDiariaEntity.getConsumos(), "Registros de consumo devem ser iguais ao esperado");
     }
 
     @Test
@@ -80,18 +80,18 @@ class MetaDiariaEntityTest {
         LocalDate data = LocalDate.now();
         Double quantidadeAlvo = 3000.0;
         Double quantidadeAtual = 1500.0;
-        List<RegistroConsumoEntity> registrosConsumo = new ArrayList<>();
+        List<ConsumoEntity> consumos = new ArrayList<>();
 
         // Ação
         MetaDiariaEntity metaDiariaEntity = new MetaDiariaEntity(
-                id, data, quantidadeAlvo, quantidadeAtual, registrosConsumo
+                id, data, quantidadeAlvo, quantidadeAtual, consumos
         );
 
         String toStringEsperado = "MetaDiariaEntity(id=" + id +
                 ", data=" + data +
                 ", quantidadeAlvo=" + quantidadeAlvo +
                 ", quantidadeAtual=" + quantidadeAtual +
-                ", registrosConsumo=" + registrosConsumo + ")";
+                ", consumos=" + consumos + ")";
 
         // Verificação
         assertEquals(toStringEsperado, metaDiariaEntity.toString(), "toString deve ser igual ao esperado");
