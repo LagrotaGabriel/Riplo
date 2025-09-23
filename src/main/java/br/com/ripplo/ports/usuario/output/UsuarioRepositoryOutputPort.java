@@ -1,7 +1,10 @@
 package br.com.ripplo.ports.usuario.output;
 
+import br.com.ripplo.adapters.consumo.input.dto.request.enums.FiltroHistoricoConsumoEnum;
+import br.com.ripplo.domain.consumo.models.Consumo;
 import br.com.ripplo.domain.usuario.models.Usuario;
 
+import java.util.List;
 import java.util.UUID;
 
 public interface UsuarioRepositoryOutputPort {
@@ -13,4 +16,9 @@ public interface UsuarioRepositoryOutputPort {
     Usuario obtemUsuarioPorEmail(String email);
 
     Usuario obtemUsuarioPorId(UUID id);
+
+    List<Consumo> obtemConsumosDoUsuario(
+            UUID idUsuario,
+            FiltroHistoricoConsumoEnum filtroHistoricoConsumoEnum
+    );
 }
