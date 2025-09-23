@@ -1,17 +1,23 @@
 package br.com.ripplo.ports.consumo.input;
 
 import br.com.ripplo.adapters.consumo.input.dto.request.RegistrarConsumoInputRequest;
+import br.com.ripplo.adapters.consumo.input.dto.request.enums.FiltroHistoricoConsumoEnum;
+import br.com.ripplo.adapters.consumo.input.dto.response.HistoricoConsumoInputResponse;
 import br.com.ripplo.adapters.consumo.input.dto.response.RegistrarConsumoInputResponse;
 import br.com.ripplo.infrastructure.security.user.models.LoginUser;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
-@RequestMapping("/api/v1/consumo/cadastro")
-public interface RegistrarConsumoInputPort {
+@RequestMapping("/api/v1/consumo")
+public interface ConsumoInputPort {
+
+    @GetMapping
+    ResponseEntity<HistoricoConsumoInputResponse> consultaHistoricoConsumo(
+            @AuthenticationPrincipal LoginUser loginUser,
+            @RequestParam(value = "filtro-busca", defaultValue = "DIA", required = false) FiltroHistoricoConsumoEnum filtroHistoricoConsumoEnum
+    );
 
     @PostMapping
     ResponseEntity<RegistrarConsumoInputResponse> cadastraRegistrarConsumo(
