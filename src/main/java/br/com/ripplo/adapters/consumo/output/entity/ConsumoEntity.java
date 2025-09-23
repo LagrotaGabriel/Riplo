@@ -14,21 +14,21 @@ import java.util.UUID;
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "tb_riplo_registroconsumo")
-public class RegistroConsumoEntity {
+@Table(name = "tb_riplo_consumo")
+public class ConsumoEntity {
 
     @Id
     @Comment("Chave primária do registro de consumo de água do usuário - UUID")
     @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(name = "cod_registroconsumo_rgc", nullable = false, updatable = false)
+    @Column(name = "cod_consumo_cns", nullable = false, updatable = false)
     private UUID id;
 
     @CreationTimestamp
     @Comment("Data e hora de cadastro do consumo de água do usuário")
-    @Column(name = "ldt_datahoracadastro_rgc", nullable = false, updatable = false)
+    @Column(name = "ldt_datahoracadastro_cns", nullable = false, updatable = false)
     private LocalDateTime dataHoraCadastro;
 
     @Comment("Quantidade de água consumida")
-    @Column(name = "dbl_quantidadeconsumida_rgc", nullable = false)
+    @Column(name = "dbl_quantidadeconsumida_cns", nullable = false)
     private Double quantidadeConsumida;
 }

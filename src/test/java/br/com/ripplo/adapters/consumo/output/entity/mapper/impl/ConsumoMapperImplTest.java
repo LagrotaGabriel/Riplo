@@ -2,8 +2,8 @@ package br.com.ripplo.adapters.consumo.output.entity.mapper.impl;
 
 import br.com.ripplo.adapters.consumo.input.dto.request.RegistroConsumoInputRequest;
 import br.com.ripplo.adapters.consumo.input.dto.response.RegistroConsumoInputResponse;
-import br.com.ripplo.adapters.consumo.output.entity.RegistroConsumoEntity;
-import br.com.ripplo.domain.consumo.models.RegistroConsumo;
+import br.com.ripplo.adapters.consumo.output.entity.ConsumoEntity;
+import br.com.ripplo.domain.consumo.models.Consumo;
 import br.com.ripplo.domain.metadiaria.models.MetaDiaria;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -16,23 +16,23 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@DisplayName("Mapper: RegistroConsumoMapperImpl")
-class RegistroConsumoMapperImplTest {
+@DisplayName("Mapper: ConsumoMapperImpl")
+class ConsumoMapperImplTest {
 
-    private final RegistroConsumoMapperImpl mapper = new RegistroConsumoMapperImpl();
+    private final ConsumoMapperImpl mapper = new ConsumoMapperImpl();
 
     @Test
-    @DisplayName("Deve mapear uma lista de RegistroConsumo para RegistroConsumoEntity")
-    void deveMapearListaDeRegistroConsumoParaRegistroConsumoEntity() {
+    @DisplayName("Deve mapear uma lista de Consumo para ConsumoEntity")
+    void deveMapearListaDeConsumoParaConsumoEntity() {
 
         // Dados de entrada
-        List<RegistroConsumo> registros = List.of(
-                new RegistroConsumo(UUID.randomUUID(), LocalDateTime.now(), 500.0),
-                new RegistroConsumo(UUID.randomUUID(), LocalDateTime.now(), 300.0)
+        List<Consumo> registros = List.of(
+                new Consumo(UUID.randomUUID(), LocalDateTime.now(), 500.0),
+                new Consumo(UUID.randomUUID(), LocalDateTime.now(), 300.0)
         );
 
         // Ação
-        List<RegistroConsumoEntity> resultado = mapper.toEntityFromDomainList(registros);
+        List<ConsumoEntity> resultado = mapper.toEntityFromDomainList(registros);
 
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
@@ -45,21 +45,21 @@ class RegistroConsumoMapperImplTest {
     }
 
     @Test
-    @DisplayName("Deve retornar null ao mapear lista nula de RegistroConsumo para RegistroConsumoEntity")
-    void deveRetornarNullAoMapearListaNulaDeRegistroConsumoParaRegistroConsumoEntity() {
+    @DisplayName("Deve retornar null ao mapear lista nula de Consumo para ConsumoEntity")
+    void deveRetornarNullAoMapearListaNulaDeConsumoParaConsumoEntity() {
 
         assertNull(mapper.toEntityFromDomainList(null), "Resultado deve ser nulo");
     }
 
     @Test
-    @DisplayName("Deve mapear um RegistroConsumo para RegistroConsumoEntity")
-    void deveMapearRegistroConsumoParaRegistroConsumoEntity() {
+    @DisplayName("Deve mapear um Consumo para ConsumoEntity")
+    void deveMapearConsumoParaConsumoEntity() {
 
         // Dados de entrada
-        RegistroConsumo registro = new RegistroConsumo(UUID.randomUUID(), LocalDateTime.now(), 750.0);
+        Consumo registro = new Consumo(UUID.randomUUID(), LocalDateTime.now(), 750.0);
 
         // Ação
-        RegistroConsumoEntity resultado = mapper.toEntityFromDomain(registro);
+        ConsumoEntity resultado = mapper.toEntityFromDomain(registro);
 
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
@@ -69,24 +69,24 @@ class RegistroConsumoMapperImplTest {
     }
 
     @Test
-    @DisplayName("Deve retornar null ao mapear RegistroConsumo nulo para RegistroConsumoEntity")
-    void deveRetornarNullAoMapearRegistroConsumoNuloParaRegistroConsumoEntity() {
+    @DisplayName("Deve retornar null ao mapear Consumo nulo para ConsumoEntity")
+    void deveRetornarNullAoMapearConsumoNuloParaConsumoEntity() {
 
         assertNull(mapper.toEntityFromDomain(null), "Resultado deve ser nulo");
     }
 
     @Test
-    @DisplayName("Deve mapear uma lista de RegistroConsumoEntity para RegistroConsumo")
-    void deveMapearListaDeRegistroConsumoEntityParaRegistroConsumo() {
+    @DisplayName("Deve mapear uma lista de ConsumoEntity para Consumo")
+    void deveMapearListaDeConsumoEntityParaConsumo() {
 
         // Dados de entrada
-        List<RegistroConsumoEntity> registros = List.of(
-                new RegistroConsumoEntity(UUID.randomUUID(), LocalDateTime.now(), 200.0),
-                new RegistroConsumoEntity(UUID.randomUUID(), LocalDateTime.now(), 100.0)
+        List<ConsumoEntity> registros = List.of(
+                new ConsumoEntity(UUID.randomUUID(), LocalDateTime.now(), 200.0),
+                new ConsumoEntity(UUID.randomUUID(), LocalDateTime.now(), 100.0)
         );
 
         // Ação
-        List<RegistroConsumo> resultado = mapper.toDomainListFromEntityList(registros);
+        List<Consumo> resultado = mapper.toDomainListFromEntityList(registros);
 
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
@@ -99,21 +99,21 @@ class RegistroConsumoMapperImplTest {
     }
 
     @Test
-    @DisplayName("Deve retornar null ao mapear lista nula de RegistroConsumoEntity para RegistroConsumo")
-    void deveRetornarNullAoMapearListaNulaDeRegistroConsumoEntityParaRegistroConsumo() {
+    @DisplayName("Deve retornar null ao mapear lista nula de ConsumoEntity para Consumo")
+    void deveRetornarNullAoMapearListaNulaDeConsumoEntityParaConsumo() {
 
         assertNull(mapper.toDomainListFromEntityList(null), "Resultado deve ser nulo");
     }
 
     @Test
-    @DisplayName("Deve mapear um RegistroConsumoEntity para RegistroConsumo")
-    void deveMapearRegistroConsumoEntityParaRegistroConsumo() {
+    @DisplayName("Deve mapear um ConsumoEntity para Consumo")
+    void deveMapearConsumoEntityParaConsumo() {
 
         // Dados de entrada
-        RegistroConsumoEntity registroEntity = new RegistroConsumoEntity(UUID.randomUUID(), LocalDateTime.now(), 600.0);
+        ConsumoEntity registroEntity = new ConsumoEntity(UUID.randomUUID(), LocalDateTime.now(), 600.0);
 
         // Ação
-        RegistroConsumo resultado = mapper.toDomainFromEntity(registroEntity);
+        Consumo resultado = mapper.toDomainFromEntity(registroEntity);
 
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
@@ -123,20 +123,20 @@ class RegistroConsumoMapperImplTest {
     }
 
     @Test
-    @DisplayName("Deve retornar null ao mapear RegistroConsumoEntity nulo para RegistroConsumo")
-    void deveRetornarNullAoMapearRegistroConsumoEntityNuloParaRegistroConsumo() {
+    @DisplayName("Deve retornar null ao mapear ConsumoEntity nulo para Consumo")
+    void deveRetornarNullAoMapearConsumoEntityNuloParaConsumo() {
         assertNull(mapper.toDomainFromEntity(null), "Resultado deve ser nulo");
     }
 
     @Test
-    @DisplayName("Deve mapear RegistroConsumoInputRequest para RegistroConsumo")
-    void deveMapearRegistroConsumoInputRequestParaRegistroConsumo() {
+    @DisplayName("Deve mapear ConsumoInputRequest para Consumo")
+    void deveMapearConsumoInputRequestParaConsumo() {
 
         // Dados de entrada
         RegistroConsumoInputRequest inputRequest = new RegistroConsumoInputRequest(500.0);
 
         // Ação
-        RegistroConsumo resultado = mapper.toDomainFromRegistroConsumoInputRequest(inputRequest);
+        Consumo resultado = mapper.toDomainFromRegistroConsumoInputRequest(inputRequest);
 
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
@@ -146,26 +146,26 @@ class RegistroConsumoMapperImplTest {
     }
 
     @Test
-    @DisplayName("Deve retornar null ao mapear RegistroConsumoInputRequest nulo para RegistroConsumo")
-    void deveRetornarNullAoMapearRegistroConsumoInputRequestNuloParaRegistroConsumo() {
+    @DisplayName("Deve retornar null ao mapear RegistroConsumoInputRequest nulo para Consumo")
+    void deveRetornarNullAoMapearRegistroConsumoInputRequestNuloParaConsumo() {
 
         // Ação
-        RegistroConsumo resultado = mapper.toDomainFromRegistroConsumoInputRequest(null);
+        Consumo resultado = mapper.toDomainFromRegistroConsumoInputRequest(null);
 
         // Verificações
         assertNull(resultado, "Resultado deve ser nulo");
     }
 
     @Test
-    @DisplayName("Deve mapear RegistroConsumo e MetaDiaria para RegistroConsumoInputResponse")
-    void deveMapearRegistroConsumoEMetaDiariaParaRegistroConsumoInputResponse() {
+    @DisplayName("Deve mapear Consumo e MetaDiaria para RegistroConsumoInputResponse")
+    void deveMapearConsumoEMetaDiariaParaRegistroConsumoInputResponse() {
 
         // Dados de entrada
-        RegistroConsumo registroConsumo = new RegistroConsumo(UUID.randomUUID(), null, 300.0);
+        Consumo consumo = new Consumo(UUID.randomUUID(), null, 300.0);
         MetaDiaria metaDiaria = new MetaDiaria(UUID.fromString("123e4567-e89b-12d3-a456-426614174000"), LocalDate.now(), 1000.0, 700.0, new ArrayList<>());
 
         // Ação
-        RegistroConsumoInputResponse resultado = mapper.toRegistroConsumoInputResponseFromDomain(registroConsumo, metaDiaria);
+        RegistroConsumoInputResponse resultado = mapper.toRegistroConsumoInputResponseFromDomain(consumo, metaDiaria);
 
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
@@ -181,11 +181,11 @@ class RegistroConsumoMapperImplTest {
     void deveRetornarValoresCorretosQuandoMetaDiariaForAtingida() {
 
         // Dados de entrada
-        RegistroConsumo registroConsumo = new RegistroConsumo(UUID.randomUUID(), null, 500.0);
+        Consumo consumo = new Consumo(UUID.randomUUID(), null, 500.0);
         MetaDiaria metaDiaria = new MetaDiaria(UUID.fromString("123e4567-e89b-12d3-a456-426614174000"), LocalDate.now(), 1000.0, 1000.0, new ArrayList<>());
 
         // Ação
-        RegistroConsumoInputResponse resultado = mapper.toRegistroConsumoInputResponseFromDomain(registroConsumo, metaDiaria);
+        RegistroConsumoInputResponse resultado = mapper.toRegistroConsumoInputResponseFromDomain(consumo, metaDiaria);
 
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
@@ -201,11 +201,11 @@ class RegistroConsumoMapperImplTest {
     void deveRetornarValoresCorretosQuandoQuantidadeAtualExcederMeta() {
 
         // Dados de entrada
-        RegistroConsumo registroConsumo = new RegistroConsumo(UUID.randomUUID(), null, 200.0);
+        Consumo consumo = new Consumo(UUID.randomUUID(), null, 200.0);
         MetaDiaria metaDiaria = new MetaDiaria(UUID.fromString("123e4567-e89b-12d3-a456-426614174000"), LocalDate.now(), 1000.0, 1200.0, new ArrayList<>());
 
         // Ação
-        RegistroConsumoInputResponse resultado = mapper.toRegistroConsumoInputResponseFromDomain(registroConsumo, metaDiaria);
+        RegistroConsumoInputResponse resultado = mapper.toRegistroConsumoInputResponseFromDomain(consumo, metaDiaria);
 
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
@@ -221,10 +221,10 @@ class RegistroConsumoMapperImplTest {
     void deveRetornarNullAoMapearMetaDiariaNula() {
 
         // Dados de entrada
-        RegistroConsumo registroConsumo = new RegistroConsumo(UUID.randomUUID(), null, 300.0);
+        Consumo consumo = new Consumo(UUID.randomUUID(), null, 300.0);
 
         // Ação
-        RegistroConsumoInputResponse resultado = mapper.toRegistroConsumoInputResponseFromDomain(registroConsumo, null);
+        RegistroConsumoInputResponse resultado = mapper.toRegistroConsumoInputResponseFromDomain(consumo, null);
 
         // Verificações
         assertNull(resultado, "Resultado deve ser nulo");

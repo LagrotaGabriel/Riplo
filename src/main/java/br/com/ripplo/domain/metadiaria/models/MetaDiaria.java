@@ -1,6 +1,6 @@
 package br.com.ripplo.domain.metadiaria.models;
 
-import br.com.ripplo.domain.consumo.models.RegistroConsumo;
+import br.com.ripplo.domain.consumo.models.Consumo;
 import br.com.ripplo.domain.usuario.models.PreferenciasUsuario;
 
 import java.time.LocalDate;
@@ -14,19 +14,19 @@ public class MetaDiaria {
     private final LocalDate data;
     private final Double quantidadeAlvo;
     private Double quantidadeAtual;
-    private final List<RegistroConsumo> registrosConsumo;
+    private final List<Consumo> consumos;
 
     public MetaDiaria(UUID id,
                       LocalDate data,
                       Double quantidadeAlvo,
                       Double quantidadeAtual,
-                      List<RegistroConsumo> registrosConsumo) {
+                      List<Consumo> consumos) {
 
         this.id = id;
         this.data = data;
         this.quantidadeAlvo = quantidadeAlvo;
         this.quantidadeAtual = quantidadeAtual;
-        this.registrosConsumo = registrosConsumo != null ? new ArrayList<>(registrosConsumo) : new ArrayList<>();
+        this.consumos = consumos != null ? new ArrayList<>(consumos) : new ArrayList<>();
     }
 
     public MetaDiaria(PreferenciasUsuario preferenciasUsuario) {
@@ -35,12 +35,12 @@ public class MetaDiaria {
         this.data = LocalDate.now();
         this.quantidadeAlvo = preferenciasUsuario.getMetaDiariaSugerida();
         this.quantidadeAtual = 0.0;
-        this.registrosConsumo = new ArrayList<>();
+        this.consumos = new ArrayList<>();
     }
 
-    public void adicionaRegistroConsumo(RegistroConsumo registroConsumo) {
-        setQuantidadeAtual(getQuantidadeAtual() + registroConsumo.getQuantidadeConsumida());
-        this.registrosConsumo.add(registroConsumo);
+    public void adicionaRegistroConsumo(Consumo consumo) {
+        setQuantidadeAtual(getQuantidadeAtual() + consumo.getQuantidadeConsumida());
+        this.consumos.add(consumo);
     }
 
     public UUID getId() {
@@ -63,7 +63,7 @@ public class MetaDiaria {
         this.quantidadeAtual = quantidadeAtual;
     }
 
-    public List<RegistroConsumo> getRegistrosConsumo() {
-        return registrosConsumo;
+    public List<Consumo> getConsumos() {
+        return consumos;
     }
 }

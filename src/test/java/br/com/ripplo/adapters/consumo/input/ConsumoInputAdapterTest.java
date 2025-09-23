@@ -22,7 +22,7 @@ import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("Adapter: RegistroConsumoInputAdapter")
-class RegistroConsumoInputAdapterTest {
+class ConsumoInputAdapterTest {
 
     @InjectMocks
     RegistroConsumoInputAdapter registroConsumoInputAdapter;

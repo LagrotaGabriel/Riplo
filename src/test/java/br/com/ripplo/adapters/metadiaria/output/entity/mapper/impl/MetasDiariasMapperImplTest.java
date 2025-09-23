@@ -1,6 +1,6 @@
 package br.com.ripplo.adapters.metadiaria.output.entity.mapper.impl;
 
-import br.com.ripplo.adapters.consumo.output.entity.mapper.RegistroConsumoMapper;
+import br.com.ripplo.adapters.consumo.output.entity.mapper.ConsumoMapper;
 import br.com.ripplo.adapters.metadiaria.input.dto.response.MetaDiariaInputResponse;
 import br.com.ripplo.adapters.metadiaria.output.entity.MetaDiariaEntity;
 import br.com.ripplo.domain.metadiaria.models.MetaDiaria;
@@ -21,12 +21,12 @@ import static org.mockito.Mockito.*;
 class MetasDiariasMapperImplTest {
 
     private MetasDiariasMapperImpl mapper;
-    private RegistroConsumoMapper registroConsumoMapper;
+    private ConsumoMapper consumoMapper;
 
     @BeforeEach
     void setUp() {
-        registroConsumoMapper = mock(RegistroConsumoMapper.class);
-        mapper = new MetasDiariasMapperImpl(registroConsumoMapper);
+        consumoMapper = mock(ConsumoMapper.class);
+        mapper = new MetasDiariasMapperImpl(consumoMapper);
     }
 
     @Test
@@ -39,7 +39,7 @@ class MetasDiariasMapperImplTest {
                 new MetaDiaria(UUID.randomUUID(), LocalDate.now(), 2500.0, 1800.0, new ArrayList<>())
         );
 
-        when(registroConsumoMapper.toEntityFromDomainList(anyList())).thenReturn(new ArrayList<>());
+        when(consumoMapper.toEntityFromDomainList(anyList())).thenReturn(new ArrayList<>());
 
         // Ação
         List<MetaDiariaEntity> resultado = mapper.toEntityListFromDomainList(metasDiarias);
@@ -47,7 +47,7 @@ class MetasDiariasMapperImplTest {
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
         assertEquals(metasDiarias.size(), resultado.size(), "Tamanhos das listas devem ser iguais");
-        verify(registroConsumoMapper, times(metasDiarias.size())).toEntityFromDomainList(anyList());
+        verify(consumoMapper, times(metasDiarias.size())).toEntityFromDomainList(anyList());
     }
 
     @Test
@@ -66,7 +66,7 @@ class MetasDiariasMapperImplTest {
         // Dados de entrada
         MetaDiaria metaDiaria = new MetaDiaria(UUID.randomUUID(), LocalDate.now(), 2000.0, 1500.0, new ArrayList<>());
 
-        when(registroConsumoMapper.toEntityFromDomainList(anyList())).thenReturn(new ArrayList<>());
+        when(consumoMapper.toEntityFromDomainList(anyList())).thenReturn(new ArrayList<>());
 
         // Ação
         MetaDiariaEntity resultado = mapper.toEntityFromDomain(metaDiaria);
@@ -77,7 +77,7 @@ class MetasDiariasMapperImplTest {
         assertEquals(metaDiaria.getData(), resultado.getData(), "Datas devem ser iguais");
         assertEquals(metaDiaria.getQuantidadeAlvo(), resultado.getQuantidadeAlvo(), "Quantidade alvo deve ser igual");
         assertEquals(metaDiaria.getQuantidadeAtual(), resultado.getQuantidadeAtual(), "Quantidade atual deve ser igual");
-        verify(registroConsumoMapper).toEntityFromDomainList(anyList());
+        verify(consumoMapper).toEntityFromDomainList(anyList());
     }
 
     @Test
@@ -97,7 +97,7 @@ class MetasDiariasMapperImplTest {
                 new MetaDiariaEntity(UUID.randomUUID(), LocalDate.now(), 2500.0, 1800.0, new ArrayList<>())
         );
 
-        when(registroConsumoMapper.toDomainListFromEntityList(anyList())).thenReturn(new ArrayList<>());
+        when(consumoMapper.toDomainListFromEntityList(anyList())).thenReturn(new ArrayList<>());
 
         // Ação
         List<MetaDiaria> resultado = mapper.toDomainListFromEntityList(metasDiarias);
@@ -105,7 +105,7 @@ class MetasDiariasMapperImplTest {
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
         assertEquals(metasDiarias.size(), resultado.size(), "Tamanhos das listas devem ser iguais");
-        verify(registroConsumoMapper, times(metasDiarias.size())).toDomainListFromEntityList(anyList());
+        verify(consumoMapper, times(metasDiarias.size())).toDomainListFromEntityList(anyList());
     }
 
     @Test
@@ -124,7 +124,7 @@ class MetasDiariasMapperImplTest {
         // Dados de entrada
         MetaDiariaEntity metaDiariaEntity = new MetaDiariaEntity(UUID.randomUUID(), LocalDate.now(), 2000.0, 1500.0, new ArrayList<>());
 
-        when(registroConsumoMapper.toDomainListFromEntityList(anyList())).thenReturn(new ArrayList<>());
+        when(consumoMapper.toDomainListFromEntityList(anyList())).thenReturn(new ArrayList<>());
 
         // Ação
         MetaDiaria resultado = mapper.toDomainFromEntity(metaDiariaEntity);
@@ -135,7 +135,7 @@ class MetasDiariasMapperImplTest {
         assertEquals(metaDiariaEntity.getData(), resultado.getData(), "Datas devem ser iguais");
         assertEquals(metaDiariaEntity.getQuantidadeAlvo(), resultado.getQuantidadeAlvo(), "Quantidade alvo deve ser igual");
         assertEquals(metaDiariaEntity.getQuantidadeAtual(), resultado.getQuantidadeAtual(), "Quantidade atual deve ser igual");
-        verify(registroConsumoMapper).toDomainListFromEntityList(anyList());
+        verify(consumoMapper).toDomainListFromEntityList(anyList());
     }
 
     @Test

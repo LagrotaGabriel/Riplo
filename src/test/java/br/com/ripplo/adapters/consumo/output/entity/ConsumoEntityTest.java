@@ -9,8 +9,8 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-@DisplayName("Entity: RegistroConsumoEntity")
-public class RegistroConsumoEntityTest {
+@DisplayName("Entity: ConsumoEntity")
+public class ConsumoEntityTest {
 
     @Test
     @DisplayName("Deve testar criação de objeto com construtor de argumentos")
@@ -22,18 +22,18 @@ public class RegistroConsumoEntityTest {
         Double quantidadeConsumidaEsperada = 500.0;
 
         // Ação
-        RegistroConsumoEntity registroConsumoEntity =
-                new RegistroConsumoEntity(
+        ConsumoEntity consumoEntity =
+                new ConsumoEntity(
                         idEsperado,
                         dataHoraEsperada,
                         quantidadeConsumidaEsperada
                 );
 
         // Verificações
-        assertNotNull(registroConsumoEntity, "RegistroConsumoEntity não deve ser nulo");
-        assertEquals(idEsperado, registroConsumoEntity.getId(), "ID deve ser igual ao esperado");
-        assertEquals(dataHoraEsperada, registroConsumoEntity.getDataHoraCadastro(), "Data e hora de cadastro devem ser iguais ao esperado");
-        assertEquals(quantidadeConsumidaEsperada, registroConsumoEntity.getQuantidadeConsumida(), "Quantidade consumida deve ser igual ao esperado");
+        assertNotNull(consumoEntity, "ConsumoEntity não deve ser nulo");
+        assertEquals(idEsperado, consumoEntity.getId(), "ID deve ser igual ao esperado");
+        assertEquals(dataHoraEsperada, consumoEntity.getDataHoraCadastro(), "Data e hora de cadastro devem ser iguais ao esperado");
+        assertEquals(quantidadeConsumidaEsperada, consumoEntity.getQuantidadeConsumida(), "Quantidade consumida deve ser igual ao esperado");
     }
 
     @Test
@@ -46,15 +46,15 @@ public class RegistroConsumoEntityTest {
         Double quantidadeConsumidaEsperada = 750.0;
 
         // Ação
-        RegistroConsumoEntity registroConsumoEntity = new RegistroConsumoEntity();
-        registroConsumoEntity.setId(idEsperado);
-        registroConsumoEntity.setDataHoraCadastro(dataHoraEsperada);
-        registroConsumoEntity.setQuantidadeConsumida(quantidadeConsumidaEsperada);
+        ConsumoEntity consumoEntity = new ConsumoEntity();
+        consumoEntity.setId(idEsperado);
+        consumoEntity.setDataHoraCadastro(dataHoraEsperada);
+        consumoEntity.setQuantidadeConsumida(quantidadeConsumidaEsperada);
 
         // Verificações
-        assertEquals(idEsperado, registroConsumoEntity.getId(), "ID deve ser igual ao esperado");
-        assertEquals(dataHoraEsperada, registroConsumoEntity.getDataHoraCadastro(), "Data e hora de cadastro devem ser iguais ao esperado");
-        assertEquals(quantidadeConsumidaEsperada, registroConsumoEntity.getQuantidadeConsumida(), "Quantidade consumida deve ser igual ao esperado");
+        assertEquals(idEsperado, consumoEntity.getId(), "ID deve ser igual ao esperado");
+        assertEquals(dataHoraEsperada, consumoEntity.getDataHoraCadastro(), "Data e hora de cadastro devem ser iguais ao esperado");
+        assertEquals(quantidadeConsumidaEsperada, consumoEntity.getQuantidadeConsumida(), "Quantidade consumida deve ser igual ao esperado");
     }
 
     @Test
@@ -67,14 +67,14 @@ public class RegistroConsumoEntityTest {
         Double quantidadeConsumida = 1000.0;
 
         // Ação
-        RegistroConsumoEntity registroConsumoEntity =
-                new RegistroConsumoEntity(id, dataHoraCadastro, quantidadeConsumida);
+        ConsumoEntity consumoEntity =
+                new ConsumoEntity(id, dataHoraCadastro, quantidadeConsumida);
 
-        String toStringEsperado = "RegistroConsumoEntity(id=" + id +
+        String toStringEsperado = "ConsumoEntity(id=" + id +
                 ", dataHoraCadastro=" + dataHoraCadastro +
                 ", quantidadeConsumida=" + quantidadeConsumida + ")";
 
         // Verificação
-        assertEquals(toStringEsperado, registroConsumoEntity.toString(), "toString deve ser igual ao esperado");
+        assertEquals(toStringEsperado, consumoEntity.toString(), "toString deve ser igual ao esperado");
     }
 }

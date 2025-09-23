@@ -2,9 +2,9 @@ package br.com.ripplo.adapters.consumo.output.entity.mapper.impl;
 
 import br.com.ripplo.adapters.consumo.input.dto.request.RegistroConsumoInputRequest;
 import br.com.ripplo.adapters.consumo.input.dto.response.RegistroConsumoInputResponse;
-import br.com.ripplo.adapters.consumo.output.entity.RegistroConsumoEntity;
-import br.com.ripplo.adapters.consumo.output.entity.mapper.RegistroConsumoMapper;
-import br.com.ripplo.domain.consumo.models.RegistroConsumo;
+import br.com.ripplo.adapters.consumo.output.entity.ConsumoEntity;
+import br.com.ripplo.adapters.consumo.output.entity.mapper.ConsumoMapper;
+import br.com.ripplo.domain.consumo.models.Consumo;
 import br.com.ripplo.domain.metadiaria.models.MetaDiaria;
 import org.springframework.stereotype.Component;
 
@@ -12,10 +12,10 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Component
-public class RegistroConsumoMapperImpl implements RegistroConsumoMapper {
+public class ConsumoMapperImpl implements ConsumoMapper {
 
     @Override
-    public List<RegistroConsumoEntity> toEntityFromDomainList(List<RegistroConsumo> registrosConsumo) {
+    public List<ConsumoEntity> toEntityFromDomainList(List<Consumo> registrosConsumo) {
 
         if (registrosConsumo == null) return null;
 
@@ -25,19 +25,19 @@ public class RegistroConsumoMapperImpl implements RegistroConsumoMapper {
     }
 
     @Override
-    public RegistroConsumoEntity toEntityFromDomain(RegistroConsumo registroConsumo) {
+    public ConsumoEntity toEntityFromDomain(Consumo consumo) {
 
-        if (registroConsumo == null) return null;
+        if (consumo == null) return null;
 
-        return new RegistroConsumoEntity(
-                registroConsumo.getId(),
-                registroConsumo.getDataHoraCadastro(),
-                registroConsumo.getQuantidadeConsumida()
+        return new ConsumoEntity(
+                consumo.getId(),
+                consumo.getDataHoraCadastro(),
+                consumo.getQuantidadeConsumida()
         );
     }
 
     @Override
-    public List<RegistroConsumo> toDomainListFromEntityList(List<RegistroConsumoEntity> registrosConsumo) {
+    public List<Consumo> toDomainListFromEntityList(List<ConsumoEntity> registrosConsumo) {
 
         if (registrosConsumo == null) return null;
 
@@ -47,23 +47,23 @@ public class RegistroConsumoMapperImpl implements RegistroConsumoMapper {
     }
 
     @Override
-    public RegistroConsumo toDomainFromEntity(RegistroConsumoEntity registroConsumoEntity) {
+    public Consumo toDomainFromEntity(ConsumoEntity consumoEntity) {
 
-        if (registroConsumoEntity == null) return null;
+        if (consumoEntity == null) return null;
 
-        return new RegistroConsumo(
-                registroConsumoEntity.getId(),
-                registroConsumoEntity.getDataHoraCadastro(),
-                registroConsumoEntity.getQuantidadeConsumida()
+        return new Consumo(
+                consumoEntity.getId(),
+                consumoEntity.getDataHoraCadastro(),
+                consumoEntity.getQuantidadeConsumida()
         );
     }
 
     @Override
-    public RegistroConsumo toDomainFromRegistroConsumoInputRequest(RegistroConsumoInputRequest registroConsumoInputRequest) {
+    public Consumo toDomainFromRegistroConsumoInputRequest(RegistroConsumoInputRequest registroConsumoInputRequest) {
 
         if (registroConsumoInputRequest == null) return null;
 
-        return new RegistroConsumo(
+        return new Consumo(
                 null,
                 LocalDateTime.now(),
                 registroConsumoInputRequest.quantidadeConsumida()
@@ -71,7 +71,7 @@ public class RegistroConsumoMapperImpl implements RegistroConsumoMapper {
     }
 
     @Override
-    public RegistroConsumoInputResponse toRegistroConsumoInputResponseFromDomain(RegistroConsumo registroConsumo,
+    public RegistroConsumoInputResponse toRegistroConsumoInputResponseFromDomain(Consumo consumo,
                                                                                  MetaDiaria metaDiaria) {
 
         if (metaDiaria == null) return null;
@@ -87,7 +87,7 @@ public class RegistroConsumoMapperImpl implements RegistroConsumoMapper {
                         : ((metaDiaria.getQuantidadeAtual() / metaDiaria.getQuantidadeAlvo()) * 100);
 
         return new RegistroConsumoInputResponse(
-                registroConsumo.getQuantidadeConsumida(),
+                consumo.getQuantidadeConsumida(),
                 metaDiaria.getQuantidadeAtual(),
                 quantidadeRestante,
                 percentualAtingido,

@@ -1,6 +1,6 @@
 package br.com.ripplo.adapters.metadiaria.output.entity;
 
-import br.com.ripplo.adapters.consumo.output.entity.RegistroConsumoEntity;
+import br.com.ripplo.adapters.consumo.output.entity.ConsumoEntity;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.Comment;
@@ -44,5 +44,5 @@ public class MetaDiariaEntity {
     )
     @Comment("Registros de consumo de água do usuário")
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<RegistroConsumoEntity> registrosConsumo = new ArrayList<>();
+    private List<ConsumoEntity> registrosConsumo = new ArrayList<>();
 }

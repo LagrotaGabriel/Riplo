@@ -1,6 +1,6 @@
 package br.com.ripplo.adapters.metadiaria.output.entity;
 
-import br.com.ripplo.adapters.consumo.output.entity.RegistroConsumoEntity;
+import br.com.ripplo.adapters.consumo.output.entity.ConsumoEntity;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -24,7 +24,7 @@ class MetaDiariaEntityTest {
         LocalDate dataEsperada = LocalDate.of(2025, 9, 11);
         Double quantidadeAlvoEsperada = 2000.0;
         Double quantidadeAtualEsperada = 500.0;
-        List<RegistroConsumoEntity> registrosConsumoEsperados = new ArrayList<>();
+        List<ConsumoEntity> registrosConsumoEsperados = new ArrayList<>();
 
         // Ação
         MetaDiariaEntity metaDiariaEntity = new MetaDiariaEntity(
@@ -53,7 +53,7 @@ class MetaDiariaEntityTest {
         LocalDate dataEsperada = LocalDate.now();
         Double quantidadeAlvoEsperada = 2500.0;
         Double quantidadeAtualEsperada = 1000.0;
-        List<RegistroConsumoEntity> registrosConsumoEsperados = new ArrayList<>();
+        List<ConsumoEntity> registrosConsumoEsperados = new ArrayList<>();
 
         // Ação
         MetaDiariaEntity metaDiariaEntity = new MetaDiariaEntity();
@@ -80,7 +80,7 @@ class MetaDiariaEntityTest {
         LocalDate data = LocalDate.now();
         Double quantidadeAlvo = 3000.0;
         Double quantidadeAtual = 1500.0;
-        List<RegistroConsumoEntity> registrosConsumo = new ArrayList<>();
+        List<ConsumoEntity> registrosConsumo = new ArrayList<>();
 
         // Ação
         MetaDiariaEntity metaDiariaEntity = new MetaDiariaEntity(

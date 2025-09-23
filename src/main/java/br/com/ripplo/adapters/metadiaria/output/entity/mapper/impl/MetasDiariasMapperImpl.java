@@ -1,6 +1,6 @@
 package br.com.ripplo.adapters.metadiaria.output.entity.mapper.impl;
 
-import br.com.ripplo.adapters.consumo.output.entity.mapper.RegistroConsumoMapper;
+import br.com.ripplo.adapters.consumo.output.entity.mapper.ConsumoMapper;
 import br.com.ripplo.adapters.metadiaria.input.dto.response.MetaDiariaInputResponse;
 import br.com.ripplo.adapters.metadiaria.output.entity.MetaDiariaEntity;
 import br.com.ripplo.adapters.metadiaria.output.entity.mapper.MetasDiariasMapper;
@@ -15,7 +15,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class MetasDiariasMapperImpl implements MetasDiariasMapper {
 
-    private final RegistroConsumoMapper registroConsumoMapper;
+    private final ConsumoMapper consumoMapper;
 
     @Override
     public List<MetaDiariaEntity> toEntityListFromDomainList(List<MetaDiaria> metasDiarias) {
@@ -37,7 +37,7 @@ public class MetasDiariasMapperImpl implements MetasDiariasMapper {
                 metaDiaria.getData(),
                 metaDiaria.getQuantidadeAlvo(),
                 metaDiaria.getQuantidadeAtual(),
-                registroConsumoMapper.toEntityFromDomainList(metaDiaria.getRegistrosConsumo())
+                consumoMapper.toEntityFromDomainList(metaDiaria.getConsumos())
         );
     }
 
@@ -61,7 +61,7 @@ public class MetasDiariasMapperImpl implements MetasDiariasMapper {
                 metaDiaria.getData(),
                 metaDiaria.getQuantidadeAlvo(),
                 metaDiaria.getQuantidadeAtual(),
-                registroConsumoMapper.toDomainListFromEntityList(metaDiaria.getRegistrosConsumo())
+                consumoMapper.toDomainListFromEntityList(metaDiaria.getRegistrosConsumo())
         );
     }
 

@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @DisplayName("DTO: RegistroConsumoInputRequest")
-public class RegistroConsumoInputRequestTest {
+public class ConsumoInputRequestTest {
 
     @Test
     @DisplayName("Deve criar objeto com valores fornecidos")

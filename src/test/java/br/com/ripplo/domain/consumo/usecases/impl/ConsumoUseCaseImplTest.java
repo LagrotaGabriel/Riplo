@@ -4,15 +4,14 @@ import br.com.ripplo.adapters.consumo.input.dto.request.RegistroConsumoInputRequ
 import br.com.ripplo.adapters.consumo.input.dto.request.mock.RegistroConsumoInputRequestMock;
 import br.com.ripplo.adapters.consumo.input.dto.response.RegistroConsumoInputResponse;
 import br.com.ripplo.adapters.consumo.input.dto.response.mock.RegistroConsumoInputResponseMock;
-import br.com.ripplo.adapters.consumo.output.entity.mapper.RegistroConsumoMapper;
-import br.com.ripplo.domain.consumo.models.RegistroConsumo;
-import br.com.ripplo.domain.consumo.models.mock.RegistroConsumoMock;
+import br.com.ripplo.adapters.consumo.output.entity.mapper.ConsumoMapper;
+import br.com.ripplo.domain.consumo.models.Consumo;
+import br.com.ripplo.domain.consumo.models.mock.ConsumoMock;
 import br.com.ripplo.domain.usuario.models.Usuario;
 import br.com.ripplo.domain.usuario.models.mock.UsuarioMock;
 import br.com.ripplo.infrastructure.security.user.models.LoginUser;
 import br.com.ripplo.intrastructure.security.user.models.mock.LoginUserMock;
 import br.com.ripplo.ports.usuario.output.UsuarioRepositoryOutputPort;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,7 +25,7 @@ import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("Use Case: RegistroConsumo")
-class RegistroConsumoUseCaseImplTest {
+class ConsumoUseCaseImplTest {
 
     @InjectMocks
     RegistroConsumoUseCaseImpl registroConsumoUseCase;
@@ -35,7 +34,7 @@ class RegistroConsumoUseCaseImplTest {
     UsuarioRepositoryOutputPort usuarioRepositoryOutputPort;
 
     @Mock
-    RegistroConsumoMapper registroConsumoMapper;
+    ConsumoMapper consumoMapper;
 
     @Test
     @DisplayName("Deve testar registro de consumo")
@@ -46,13 +45,13 @@ class RegistroConsumoUseCaseImplTest {
         RegistroConsumoInputRequest registroConsumoInputRequest = RegistroConsumoInputRequestMock.builder().build();
         RegistroConsumoInputResponse registroConsumoInputResponse = RegistroConsumoInputResponseMock.builder().build();
 
-        RegistroConsumo registroConsumo = RegistroConsumoMock.builder().build();
+        Consumo consumo = ConsumoMock.builder().build();
         Usuario usuario = UsuarioMock.builder().build();
 
         // When
-        when(registroConsumoMapper.toDomainFromRegistroConsumoInputRequest(registroConsumoInputRequest)).thenReturn(registroConsumo);
+        when(consumoMapper.toDomainFromRegistroConsumoInputRequest(registroConsumoInputRequest)).thenReturn(consumo);
         when(usuarioRepositoryOutputPort.obtemUsuarioPorEmail(loginUser.getUsername())).thenReturn(usuario);
-        when(registroConsumoMapper.toRegistroConsumoInputResponseFromDomain(registroConsumo, usuario.obtemMetaDiaria())).thenReturn(registroConsumoInputResponse);
+        when(consumoMapper.toRegistroConsumoInputResponseFromDomain(consumo, usuario.obtemMetaDiaria())).thenReturn(registroConsumoInputResponse);
 
         // Then
         RegistroConsumoInputResponse retornoMetodo = registroConsumoUseCase.registrarConsumo(loginUser, registroConsumoInputRequest);

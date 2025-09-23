@@ -6,10 +6,10 @@ CREATE TABLE tb_riplo_metadiaria (
     dbl_quantidadeatual_mtd DOUBLE PRECISION NOT NULL
 );
 
-CREATE TABLE tb_riplo_metadiaria_registrosconsumo (
+CREATE TABLE tb_riplo_metadiaria_consumos (
     cod_metadiaria_mtd UUID NOT NULL,
-    cod_registroconsumo_rgc UUID NOT NULL,
-    PRIMARY KEY (cod_metadiaria_mtd, cod_registroconsumo_rgc),
+    cod_consumo_cns UUID NOT NULL,
+    PRIMARY KEY (cod_metadiaria_mtd, cod_consumo_cns),
     CONSTRAINT fk_metadiaria FOREIGN KEY (cod_metadiaria_mtd) REFERENCES tb_riplo_metadiaria (cod_metadiaria_mtd) ON DELETE CASCADE,
-    CONSTRAINT fk_registroconsumo FOREIGN KEY (cod_registroconsumo_rgc) REFERENCES tb_riplo_registroconsumo (cod_registroconsumo_rgc) ON DELETE CASCADE
+    CONSTRAINT fk_consumo FOREIGN KEY (cod_consumo_cns) REFERENCES tb_riplo_consumo (cod_consumo_cns) ON DELETE CASCADE
 );

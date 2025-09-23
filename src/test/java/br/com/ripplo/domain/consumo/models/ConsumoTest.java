@@ -9,8 +9,8 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-@DisplayName("Domain: RegistroConsumo")
-public class RegistroConsumoTest {
+@DisplayName("Domain: Consumo")
+public class ConsumoTest {
 
     @Test
     @DisplayName("Deve testar criação de objeto com construtor de argumentos")
@@ -22,17 +22,17 @@ public class RegistroConsumoTest {
         Double quantidadeConsumidaEsperada = 500.0;
 
         // Ação
-        RegistroConsumo registroConsumo =
-                new RegistroConsumo(
+        Consumo consumo =
+                new Consumo(
                         idEsperado,
                         dataHoraEsperada,
                         quantidadeConsumidaEsperada
                 );
 
         // Verificações
-        assertNotNull(registroConsumo, "RegistroConsumo não deve ser nulo");
-        assertEquals(idEsperado, registroConsumo.getId(), "ID deve ser igual ao esperado");
-        assertEquals(dataHoraEsperada, registroConsumo.getDataHoraCadastro(), "Data e hora de cadastro devem ser iguais ao esperado");
-        assertEquals(quantidadeConsumidaEsperada, registroConsumo.getQuantidadeConsumida(), "Quantidade consumida deve ser igual ao esperado");
+        assertNotNull(consumo, "RegistroConsumo não deve ser nulo");
+        assertEquals(idEsperado, consumo.getId(), "ID deve ser igual ao esperado");
+        assertEquals(dataHoraEsperada, consumo.getDataHoraCadastro(), "Data e hora de cadastro devem ser iguais ao esperado");
+        assertEquals(quantidadeConsumidaEsperada, consumo.getQuantidadeConsumida(), "Quantidade consumida deve ser igual ao esperado");
     }
 }
