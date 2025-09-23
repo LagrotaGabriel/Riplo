@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-@DisplayName("DTO: RegistroConsumoInputResponse")
+@DisplayName("DTO: RegistrarConsumoInputResponse")
 public class ConsumoInputResponseTest {
 
     @Test
@@ -21,7 +21,7 @@ public class ConsumoInputResponseTest {
         Boolean atingiuMetaDiariaEsperada = true;
 
         // Ação
-        RegistroConsumoInputResponse response = new RegistroConsumoInputResponse(
+        RegistrarConsumoInputResponse response = new RegistrarConsumoInputResponse(
                 quantidadeConsumidaAgoraEsperada,
                 quantidadeConsumidaNoDiaEsperada,
                 quantidadeRestanteEsperada,

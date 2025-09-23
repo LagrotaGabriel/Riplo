@@ -61,7 +61,7 @@ public class MetasDiariasMapperImpl implements MetasDiariasMapper {
                 metaDiaria.getData(),
                 metaDiaria.getQuantidadeAlvo(),
                 metaDiaria.getQuantidadeAtual(),
-                consumoMapper.toDomainListFromEntityList(metaDiaria.getRegistrosConsumo())
+                consumoMapper.toDomainListFromEntityList(metaDiaria.getConsumos())
         );
     }
 

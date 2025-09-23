@@ -1,10 +1,10 @@
 package br.com.ripplo.adapters.consumo.input;
 
-import br.com.ripplo.adapters.consumo.input.dto.request.RegistroConsumoInputRequest;
-import br.com.ripplo.adapters.consumo.input.dto.request.mock.RegistroConsumoInputRequestMock;
-import br.com.ripplo.adapters.consumo.input.dto.response.RegistroConsumoInputResponse;
-import br.com.ripplo.adapters.consumo.input.dto.response.mock.RegistroConsumoInputResponseMock;
-import br.com.ripplo.domain.consumo.usecases.RegistroConsumoUseCase;
+import br.com.ripplo.adapters.consumo.input.dto.request.RegistrarConsumoInputRequest;
+import br.com.ripplo.adapters.consumo.input.dto.request.mock.RegistrarConsumoInputRequestMock;
+import br.com.ripplo.adapters.consumo.input.dto.response.RegistrarConsumoInputResponse;
+import br.com.ripplo.adapters.consumo.input.dto.response.mock.RegistrarConsumoInputResponseMock;
+import br.com.ripplo.domain.consumo.usecases.RegistrarConsumoUseCase;
 import br.com.ripplo.infrastructure.security.user.models.LoginUser;
 import br.com.ripplo.intrastructure.security.user.models.mock.LoginUserMock;
 import org.junit.jupiter.api.DisplayName;
@@ -21,34 +21,34 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-@DisplayName("Adapter: RegistroConsumoInputAdapter")
+@DisplayName("Adapter: RegistrarConsumoInputAdapter")
 class ConsumoInputAdapterTest {
 
     @InjectMocks
-    RegistroConsumoInputAdapter registroConsumoInputAdapter;
+    RegistrarConsumoInputAdapter registrarConsumoInputAdapter;
 
     @Mock
-    RegistroConsumoUseCase registroConsumoUseCase;
+    RegistrarConsumoUseCase registrarConsumoUseCase;
 
     @Test
     @DisplayName("Deve testar método cadastrarUsuario")
     void deveTestarMetodoCadastrarUsuario() {
 
         LoginUser loginUserMock = LoginUserMock.builder().build();
-        RegistroConsumoInputRequest registroConsumoInputRequestMock = RegistroConsumoInputRequestMock.builder().build();
-        RegistroConsumoInputResponse registroConsumoInputResponseMock = RegistroConsumoInputResponseMock.builder().build();
+        RegistrarConsumoInputRequest registrarConsumoInputRequestMock = RegistrarConsumoInputRequestMock.builder().build();
+        RegistrarConsumoInputResponse registrarConsumoInputResponseMock = RegistrarConsumoInputResponseMock.builder().build();
 
-        when(registroConsumoUseCase.registrarConsumo(loginUserMock, registroConsumoInputRequestMock)).thenReturn(registroConsumoInputResponseMock);
+        when(registrarConsumoUseCase.registrarConsumo(loginUserMock, registrarConsumoInputRequestMock)).thenReturn(registrarConsumoInputResponseMock);
 
-        ResponseEntity<RegistroConsumoInputResponse> responseEntity =
-                registroConsumoInputAdapter.cadastraRegistroConsumo(
+        ResponseEntity<RegistrarConsumoInputResponse> responseEntity =
+                registrarConsumoInputAdapter.cadastraRegistrarConsumo(
                         loginUserMock,
-                        registroConsumoInputRequestMock
+                        registrarConsumoInputRequestMock
                 );
 
         assertNotNull(responseEntity, "ResponseEntity não deveria ser nulo");
         assertNotNull(responseEntity.getBody(), "Body não deveria ser nulo");
-        assertEquals(responseEntity.getBody(), registroConsumoInputResponseMock, "Body deveria ser igual ao mock");
+        assertEquals(responseEntity.getBody(), registrarConsumoInputResponseMock, "Body deveria ser igual ao mock");
         assertEquals(responseEntity.getStatusCode(), HttpStatusCode.valueOf(201), "Deveria ser 201");
     }
 }

@@ -119,7 +119,7 @@ public class Usuario {
         this.metasDiarias.add(novaMetaDiaria);
     }
 
-    public void adicionaRegistroConsumo(Consumo consumo) {
+    public void registrarNovoConsumo(Consumo consumo) {
 
         MetaDiaria metaDiaria = this.obtemMetaDiaria();
 
@@ -128,7 +128,7 @@ public class Usuario {
             metaDiaria = this.obtemMetaDiaria();
         }
 
-        metaDiaria.adicionaRegistroConsumo(consumo);
+        metaDiaria.registrarNovoConsumo(consumo);
     }
 
     public UUID getId() {

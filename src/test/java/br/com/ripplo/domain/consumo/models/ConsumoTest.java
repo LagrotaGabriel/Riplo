@@ -30,7 +30,7 @@ public class ConsumoTest {
                 );
 
         // Verificações
-        assertNotNull(consumo, "RegistroConsumo não deve ser nulo");
+        assertNotNull(consumo, "Consumo não deve ser nulo");
         assertEquals(idEsperado, consumo.getId(), "ID deve ser igual ao esperado");
         assertEquals(dataHoraEsperada, consumo.getDataHoraCadastro(), "Data e hora de cadastro devem ser iguais ao esperado");
         assertEquals(quantidadeConsumidaEsperada, consumo.getQuantidadeConsumida(), "Quantidade consumida deve ser igual ao esperado");

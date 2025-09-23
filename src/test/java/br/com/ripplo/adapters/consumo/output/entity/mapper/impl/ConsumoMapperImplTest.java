@@ -1,7 +1,7 @@
 package br.com.ripplo.adapters.consumo.output.entity.mapper.impl;
 
-import br.com.ripplo.adapters.consumo.input.dto.request.RegistroConsumoInputRequest;
-import br.com.ripplo.adapters.consumo.input.dto.response.RegistroConsumoInputResponse;
+import br.com.ripplo.adapters.consumo.input.dto.request.RegistrarConsumoInputRequest;
+import br.com.ripplo.adapters.consumo.input.dto.response.RegistrarConsumoInputResponse;
 import br.com.ripplo.adapters.consumo.output.entity.ConsumoEntity;
 import br.com.ripplo.domain.consumo.models.Consumo;
 import br.com.ripplo.domain.metadiaria.models.MetaDiaria;
@@ -26,21 +26,21 @@ class ConsumoMapperImplTest {
     void deveMapearListaDeConsumoParaConsumoEntity() {
 
         // Dados de entrada
-        List<Consumo> registros = List.of(
+        List<Consumo> consumos = List.of(
                 new Consumo(UUID.randomUUID(), LocalDateTime.now(), 500.0),
                 new Consumo(UUID.randomUUID(), LocalDateTime.now(), 300.0)
         );
 
         // Ação
-        List<ConsumoEntity> resultado = mapper.toEntityFromDomainList(registros);
+        List<ConsumoEntity> resultado = mapper.toEntityFromDomainList(consumos);
 
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
-        assertEquals(registros.size(), resultado.size(), "Tamanhos das listas devem ser iguais");
-        for (int i = 0; i < registros.size(); i++) {
-            assertEquals(registros.get(i).getId(), resultado.get(i).getId(), "IDs devem ser iguais");
-            assertEquals(registros.get(i).getDataHoraCadastro(), resultado.get(i).getDataHoraCadastro(), "Datas devem ser iguais");
-            assertEquals(registros.get(i).getQuantidadeConsumida(), resultado.get(i).getQuantidadeConsumida(), "Quantidades devem ser iguais");
+        assertEquals(consumos.size(), resultado.size(), "Tamanhos das listas devem ser iguais");
+        for (int i = 0; i < consumos.size(); i++) {
+            assertEquals(consumos.get(i).getId(), resultado.get(i).getId(), "IDs devem ser iguais");
+            assertEquals(consumos.get(i).getDataHoraCadastro(), resultado.get(i).getDataHoraCadastro(), "Datas devem ser iguais");
+            assertEquals(consumos.get(i).getQuantidadeConsumida(), resultado.get(i).getQuantidadeConsumida(), "Quantidades devem ser iguais");
         }
     }
 
@@ -80,21 +80,21 @@ class ConsumoMapperImplTest {
     void deveMapearListaDeConsumoEntityParaConsumo() {
 
         // Dados de entrada
-        List<ConsumoEntity> registros = List.of(
+        List<ConsumoEntity> consumos = List.of(
                 new ConsumoEntity(UUID.randomUUID(), LocalDateTime.now(), 200.0),
                 new ConsumoEntity(UUID.randomUUID(), LocalDateTime.now(), 100.0)
         );
 
         // Ação
-        List<Consumo> resultado = mapper.toDomainListFromEntityList(registros);
+        List<Consumo> resultado = mapper.toDomainListFromEntityList(consumos);
 
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
-        assertEquals(registros.size(), resultado.size(), "Tamanhos das listas devem ser iguais");
-        for (int i = 0; i < registros.size(); i++) {
-            assertEquals(registros.get(i).getId(), resultado.get(i).getId(), "IDs devem ser iguais");
-            assertEquals(registros.get(i).getDataHoraCadastro(), resultado.get(i).getDataHoraCadastro(), "Datas devem ser iguais");
-            assertEquals(registros.get(i).getQuantidadeConsumida(), resultado.get(i).getQuantidadeConsumida(), "Quantidades devem ser iguais");
+        assertEquals(consumos.size(), resultado.size(), "Tamanhos das listas devem ser iguais");
+        for (int i = 0; i < consumos.size(); i++) {
+            assertEquals(consumos.get(i).getId(), resultado.get(i).getId(), "IDs devem ser iguais");
+            assertEquals(consumos.get(i).getDataHoraCadastro(), resultado.get(i).getDataHoraCadastro(), "Datas devem ser iguais");
+            assertEquals(consumos.get(i).getQuantidadeConsumida(), resultado.get(i).getQuantidadeConsumida(), "Quantidades devem ser iguais");
         }
     }
 
@@ -133,10 +133,10 @@ class ConsumoMapperImplTest {
     void deveMapearConsumoInputRequestParaConsumo() {
 
         // Dados de entrada
-        RegistroConsumoInputRequest inputRequest = new RegistroConsumoInputRequest(500.0);
+        RegistrarConsumoInputRequest inputRequest = new RegistrarConsumoInputRequest(500.0);
 
         // Ação
-        Consumo resultado = mapper.toDomainFromRegistroConsumoInputRequest(inputRequest);
+        Consumo resultado = mapper.toDomainFromRegistrarConsumoInputRequest(inputRequest);
 
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
@@ -146,26 +146,26 @@ class ConsumoMapperImplTest {
     }
 
     @Test
-    @DisplayName("Deve retornar null ao mapear RegistroConsumoInputRequest nulo para Consumo")
-    void deveRetornarNullAoMapearRegistroConsumoInputRequestNuloParaConsumo() {
+    @DisplayName("Deve retornar null ao mapear RegistrarConsumoInputRequest nulo para Consumo")
+    void deveRetornarNullAoMapearRegistrarConsumoInputRequestNuloParaConsumo() {
 
         // Ação
-        Consumo resultado = mapper.toDomainFromRegistroConsumoInputRequest(null);
+        Consumo resultado = mapper.toDomainFromRegistrarConsumoInputRequest(null);
 
         // Verificações
         assertNull(resultado, "Resultado deve ser nulo");
     }
 
     @Test
-    @DisplayName("Deve mapear Consumo e MetaDiaria para RegistroConsumoInputResponse")
-    void deveMapearConsumoEMetaDiariaParaRegistroConsumoInputResponse() {
+    @DisplayName("Deve mapear Consumo e MetaDiaria para RegistrarConsumoInputResponse")
+    void deveMapearConsumoEMetaDiariaParaRegistrarConsumoInputResponse() {
 
         // Dados de entrada
         Consumo consumo = new Consumo(UUID.randomUUID(), null, 300.0);
         MetaDiaria metaDiaria = new MetaDiaria(UUID.fromString("123e4567-e89b-12d3-a456-426614174000"), LocalDate.now(), 1000.0, 700.0, new ArrayList<>());
 
         // Ação
-        RegistroConsumoInputResponse resultado = mapper.toRegistroConsumoInputResponseFromDomain(consumo, metaDiaria);
+        RegistrarConsumoInputResponse resultado = mapper.toRegistrarConsumoInputResponseFromDomain(consumo, metaDiaria);
 
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
@@ -185,7 +185,7 @@ class ConsumoMapperImplTest {
         MetaDiaria metaDiaria = new MetaDiaria(UUID.fromString("123e4567-e89b-12d3-a456-426614174000"), LocalDate.now(), 1000.0, 1000.0, new ArrayList<>());
 
         // Ação
-        RegistroConsumoInputResponse resultado = mapper.toRegistroConsumoInputResponseFromDomain(consumo, metaDiaria);
+        RegistrarConsumoInputResponse resultado = mapper.toRegistrarConsumoInputResponseFromDomain(consumo, metaDiaria);
 
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
@@ -205,7 +205,7 @@ class ConsumoMapperImplTest {
         MetaDiaria metaDiaria = new MetaDiaria(UUID.fromString("123e4567-e89b-12d3-a456-426614174000"), LocalDate.now(), 1000.0, 1200.0, new ArrayList<>());
 
         // Ação
-        RegistroConsumoInputResponse resultado = mapper.toRegistroConsumoInputResponseFromDomain(consumo, metaDiaria);
+        RegistrarConsumoInputResponse resultado = mapper.toRegistrarConsumoInputResponseFromDomain(consumo, metaDiaria);
 
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
@@ -224,7 +224,7 @@ class ConsumoMapperImplTest {
         Consumo consumo = new Consumo(UUID.randomUUID(), null, 300.0);
 
         // Ação
-        RegistroConsumoInputResponse resultado = mapper.toRegistroConsumoInputResponseFromDomain(consumo, null);
+        RegistrarConsumoInputResponse resultado = mapper.toRegistrarConsumoInputResponseFromDomain(consumo, null);
 
         // Verificações
         assertNull(resultado, "Resultado deve ser nulo");

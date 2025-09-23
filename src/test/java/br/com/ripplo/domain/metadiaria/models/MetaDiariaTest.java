@@ -26,7 +26,7 @@ class MetaDiariaTest {
         LocalDate dataEsperada = LocalDate.of(2025, 9, 11);
         Double quantidadeAlvoEsperada = 2000.0;
         Double quantidadeAtualEsperada = 500.0;
-        List<Consumo> registrosConsumoEsperados = new ArrayList<>();
+        List<Consumo> consumosEsperados = new ArrayList<>();
 
         // Ação
         MetaDiaria metaDiaria = new MetaDiaria(
@@ -34,7 +34,7 @@ class MetaDiariaTest {
                 dataEsperada,
                 quantidadeAlvoEsperada,
                 quantidadeAtualEsperada,
-                registrosConsumoEsperados
+                consumosEsperados
         );
 
         // Verificações
@@ -43,7 +43,7 @@ class MetaDiariaTest {
         assertEquals(dataEsperada, metaDiaria.getData(), "Data deve ser igual ao esperado");
         assertEquals(quantidadeAlvoEsperada, metaDiaria.getQuantidadeAlvo(), "Quantidade alvo deve ser igual ao esperado");
         assertEquals(quantidadeAtualEsperada, metaDiaria.getQuantidadeAtual(), "Quantidade atual deve ser igual ao esperado");
-        assertEquals(registrosConsumoEsperados, metaDiaria.getConsumos(), "Registros de consumo devem ser iguais ao esperado");
+        assertEquals(consumosEsperados, metaDiaria.getConsumos(), "Registros de consumo devem ser iguais ao esperado");
     }
 
     @Test
@@ -55,7 +55,7 @@ class MetaDiariaTest {
 
         Double quantidadeAlvoEsperada = preferenciasUsuario.getMetaDiariaSugerida();
         Double quantidadeAtualEsperada = 0.0;
-        List<Consumo> registrosConsumoEsperados = new ArrayList<>();
+        List<Consumo> consumos = new ArrayList<>();
 
         // Ação
         MetaDiaria metaDiaria = new MetaDiaria(preferenciasUsuario);
@@ -65,7 +65,7 @@ class MetaDiariaTest {
         assertNull(metaDiaria.getId(), "ID deve ser nulo");
         assertEquals(quantidadeAlvoEsperada, metaDiaria.getQuantidadeAlvo(), "Quantidade alvo deve ser igual ao esperado");
         assertEquals(quantidadeAtualEsperada, metaDiaria.getQuantidadeAtual(), "Quantidade atual deve ser igual ao esperado");
-        assertEquals(registrosConsumoEsperados, metaDiaria.getConsumos(), "Registros de consumo devem ser iguais ao esperado");
+        assertEquals(consumos, metaDiaria.getConsumos(), "Registros de consumo devem ser iguais ao esperado");
     }
 
     @Test
@@ -92,7 +92,7 @@ class MetaDiariaTest {
         Double quantidadeAtualEsperada = 750.0;
 
         // Ação
-        metaDiaria.adicionaRegistroConsumo(consumo);
+        metaDiaria.registrarNovoConsumo(consumo);
 
         // Verificações
         assertNotNull(metaDiaria.getConsumos(), "Registros de consumo não devem ser nulos");

@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
-public record RegistroConsumoInputRequest(
+public record RegistrarConsumoInputRequest(
 
         @JsonProperty("quantidadeConsumida")
         @NotNull(message = "A quantidade consumida deve ser informado")

@@ -38,11 +38,11 @@ public class MetaDiariaEntity {
     private Double quantidadeAtual;
 
     @JoinTable(
-            name = "tb_riplo_metadiaria_registrosconsumo",
+            name = "tb_riplo_metadiaria_consumos",
             joinColumns = @JoinColumn(name = "cod_metadiaria_mtd"),
-            inverseJoinColumns = @JoinColumn(name = "cod_registroconsumo_rgc")
+            inverseJoinColumns = @JoinColumn(name = "cod_consumo_cns")
     )
     @Comment("Registros de consumo de água do usuário")
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ConsumoEntity> registrosConsumo = new ArrayList<>();
+    private List<ConsumoEntity> consumos = new ArrayList<>();
 }

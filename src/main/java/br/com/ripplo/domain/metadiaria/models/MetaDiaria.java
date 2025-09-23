@@ -38,7 +38,7 @@ public class MetaDiaria {
         this.consumos = new ArrayList<>();
     }
 
-    public void adicionaRegistroConsumo(Consumo consumo) {
+    public void registrarNovoConsumo(Consumo consumo) {
         setQuantidadeAtual(getQuantidadeAtual() + consumo.getQuantidadeConsumida());
         this.consumos.add(consumo);
     }

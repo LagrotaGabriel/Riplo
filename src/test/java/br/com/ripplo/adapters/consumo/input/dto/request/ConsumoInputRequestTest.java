@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-@DisplayName("DTO: RegistroConsumoInputRequest")
+@DisplayName("DTO: RegistrarConsumoInputRequest")
 public class ConsumoInputRequestTest {
 
     @Test
@@ -17,8 +17,8 @@ public class ConsumoInputRequestTest {
         Double quantidadeConsumidaEsperada = 600.0;
 
         // Ação
-        RegistroConsumoInputRequest request =
-                new RegistroConsumoInputRequest(
+        RegistrarConsumoInputRequest request =
+                new RegistrarConsumoInputRequest(
                         quantidadeConsumidaEsperada
                 );
 
