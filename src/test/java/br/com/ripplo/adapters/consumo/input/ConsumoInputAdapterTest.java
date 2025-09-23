@@ -25,7 +25,7 @@ import static org.mockito.Mockito.when;
 class ConsumoInputAdapterTest {
 
     @InjectMocks
-    RegistrarConsumoInputAdapter registrarConsumoInputAdapter;
+    ConsumoInputAdapter registrarConsumoInputAdapter;
 
     @Mock
     RegistrarConsumoUseCase registrarConsumoUseCase;
