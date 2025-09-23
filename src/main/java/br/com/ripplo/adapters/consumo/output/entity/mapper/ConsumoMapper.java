@@ -1,6 +1,7 @@
 package br.com.ripplo.adapters.consumo.output.entity.mapper;
 
 import br.com.ripplo.adapters.consumo.input.dto.request.RegistrarConsumoInputRequest;
+import br.com.ripplo.adapters.consumo.input.dto.response.HistoricoConsumoInputResponse;
 import br.com.ripplo.adapters.consumo.input.dto.response.RegistrarConsumoInputResponse;
 import br.com.ripplo.adapters.consumo.output.entity.ConsumoEntity;
 import br.com.ripplo.domain.consumo.models.Consumo;
@@ -21,4 +22,6 @@ public interface ConsumoMapper {
     Consumo toDomainFromRegistrarConsumoInputRequest(RegistrarConsumoInputRequest registrarConsumoInputRequest);
 
     RegistrarConsumoInputResponse toRegistrarConsumoInputResponseFromDomain(Consumo consumo, MetaDiaria metaDiaria);
+
+    HistoricoConsumoInputResponse toHistoricoConsumoInputResponseFromDomain(List<Consumo> consumos);
 }

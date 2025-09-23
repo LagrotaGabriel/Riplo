@@ -1,6 +1,8 @@
 package br.com.ripplo.adapters.consumo.output.entity.mapper.impl;
 
 import br.com.ripplo.adapters.consumo.input.dto.request.RegistrarConsumoInputRequest;
+import br.com.ripplo.adapters.consumo.input.dto.response.ConsumoInputResponse;
+import br.com.ripplo.adapters.consumo.input.dto.response.HistoricoConsumoInputResponse;
 import br.com.ripplo.adapters.consumo.input.dto.response.RegistrarConsumoInputResponse;
 import br.com.ripplo.adapters.consumo.output.entity.ConsumoEntity;
 import br.com.ripplo.adapters.consumo.output.entity.mapper.ConsumoMapper;
@@ -8,7 +10,9 @@ import br.com.ripplo.domain.consumo.models.Consumo;
 import br.com.ripplo.domain.metadiaria.models.MetaDiaria;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Comparator;
 import java.util.List;
 
 @Component
@@ -72,7 +76,7 @@ public class ConsumoMapperImpl implements ConsumoMapper {
 
     @Override
     public RegistrarConsumoInputResponse toRegistrarConsumoInputResponseFromDomain(Consumo consumo,
-                                                                                 MetaDiaria metaDiaria) {
+                                                                                   MetaDiaria metaDiaria) {
 
         if (metaDiaria == null) return null;
 
@@ -93,5 +97,40 @@ public class ConsumoMapperImpl implements ConsumoMapper {
                 percentualAtingido,
                 (quantidadeRestante <= 0)
         );
+    }
+
+    @Override
+    public HistoricoConsumoInputResponse toHistoricoConsumoInputResponseFromDomain(List<Consumo> consumos) {
+
+        if (consumos == null || consumos.isEmpty())
+            return new HistoricoConsumoInputResponse(0, List.of());
+
+        List<ConsumoInputResponse> consumosInputResponse =
+                consumos.stream()
+                        .map(consumo -> new ConsumoInputResponse(
+                                consumo.getDataHoraCadastro().toString(),
+                                consumo.getQuantidadeConsumida()
+                        )).toList();
+
+        // Ordenar os consumos pela data de cadastro (mais recente primeiro)
+        List<LocalDate> datasOrdenadas =
+                consumos.stream()
+                        .map(consumo -> consumo.getDataHoraCadastro().toLocalDate())
+                        .distinct()
+                        .sorted(Comparator.reverseOrder())
+                        .toList();
+
+        // Calcular dias consecutivos
+        int diasConsecutivos = 1;
+
+        for (int i = 1; i < datasOrdenadas.size(); i++) {
+            if (datasOrdenadas.get(i).plusDays(1).equals(datasOrdenadas.get(i - 1))) {
+                diasConsecutivos++;
+            } else {
+                break;
+            }
+        }
+
+        return new HistoricoConsumoInputResponse(diasConsecutivos, consumosInputResponse);
     }
 }
