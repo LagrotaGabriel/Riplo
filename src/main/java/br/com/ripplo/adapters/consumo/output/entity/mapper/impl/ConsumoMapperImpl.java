@@ -1,9 +1,9 @@
 package br.com.ripplo.adapters.consumo.output.entity.mapper.impl;
 
-import br.com.ripplo.adapters.consumo.input.dto.request.RegistrarConsumoInputRequest;
-import br.com.ripplo.adapters.consumo.input.dto.response.ConsumoInputResponse;
-import br.com.ripplo.adapters.consumo.input.dto.response.HistoricoConsumoInputResponse;
-import br.com.ripplo.adapters.consumo.input.dto.response.RegistrarConsumoInputResponse;
+import br.com.ripplo.adapters.consumo.input.dto.request.cadastro.RegistrarConsumoInputRequest;
+import br.com.ripplo.adapters.consumo.input.dto.response.historico.ConsumoInputResponse;
+import br.com.ripplo.adapters.consumo.input.dto.response.historico.HistoricoConsumoInputResponse;
+import br.com.ripplo.adapters.consumo.input.dto.response.cadastro.RegistrarConsumoInputResponse;
 import br.com.ripplo.adapters.consumo.output.entity.ConsumoEntity;
 import br.com.ripplo.adapters.consumo.output.entity.mapper.ConsumoMapper;
 import br.com.ripplo.domain.consumo.models.Consumo;
@@ -120,11 +120,12 @@ public class ConsumoMapperImpl implements ConsumoMapper {
                         .sorted(Comparator.reverseOrder())
                         .toList();
 
-        // Calcular dias consecutivos
-        int diasConsecutivos = 1;
+        // Calcular dias consecutivos considerando o dia atual
+        LocalDate hoje = LocalDate.now();
+        int diasConsecutivos = datasOrdenadas.contains(hoje) ? 1 : 0;
 
-        for (int i = 1; i < datasOrdenadas.size(); i++) {
-            if (datasOrdenadas.get(i).plusDays(1).equals(datasOrdenadas.get(i - 1))) {
+        for (int i = 0; i < datasOrdenadas.size() - 1; i++) {
+            if (datasOrdenadas.get(i).minusDays(1).equals(datasOrdenadas.get(i + 1))) {
                 diasConsecutivos++;
             } else {
                 break;
