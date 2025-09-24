@@ -1,4 +1,4 @@
-package br.com.ripplo.adapters.consumo.input.dto.request.enums;
+package br.com.ripplo.adapters.consumo.input.dto.request.historico;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

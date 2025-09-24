@@ -1,4 +1,4 @@
-package br.com.ripplo.adapters.consumo.input.dto.request;
+package br.com.ripplo.adapters.consumo.input.dto.request.cadastro;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.Parameter;

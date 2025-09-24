@@ -1,9 +1,9 @@
 package br.com.ripplo.ports.consumo.input;
 
-import br.com.ripplo.adapters.consumo.input.dto.request.RegistrarConsumoInputRequest;
-import br.com.ripplo.adapters.consumo.input.dto.request.enums.FiltroHistoricoConsumoEnum;
-import br.com.ripplo.adapters.consumo.input.dto.response.HistoricoConsumoInputResponse;
-import br.com.ripplo.adapters.consumo.input.dto.response.RegistrarConsumoInputResponse;
+import br.com.ripplo.adapters.consumo.input.dto.request.cadastro.RegistrarConsumoInputRequest;
+import br.com.ripplo.adapters.consumo.input.dto.request.historico.FiltroHistoricoConsumoEnum;
+import br.com.ripplo.adapters.consumo.input.dto.response.historico.HistoricoConsumoInputResponse;
+import br.com.ripplo.adapters.consumo.input.dto.response.cadastro.RegistrarConsumoInputResponse;
 import br.com.ripplo.infrastructure.security.user.models.LoginUser;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
