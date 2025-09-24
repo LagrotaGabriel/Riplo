@@ -1,4 +1,4 @@
-package br.com.ripplo.adapters.consumo.input.dto.request;
+package br.com.ripplo.adapters.consumo.input.dto.request.cadastro;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

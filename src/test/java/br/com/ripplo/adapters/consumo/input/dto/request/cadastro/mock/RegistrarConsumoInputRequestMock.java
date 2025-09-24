@@ -1,6 +1,6 @@
-package br.com.ripplo.adapters.consumo.input.dto.request.mock;
+package br.com.ripplo.adapters.consumo.input.dto.request.cadastro.mock;
 
-import br.com.ripplo.adapters.consumo.input.dto.request.RegistrarConsumoInputRequest;
+import br.com.ripplo.adapters.consumo.input.dto.request.cadastro.RegistrarConsumoInputRequest;
 
 public class RegistrarConsumoInputRequestMock {
 

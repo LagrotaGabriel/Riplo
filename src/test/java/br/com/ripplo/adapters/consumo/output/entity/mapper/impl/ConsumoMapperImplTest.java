@@ -1,9 +1,11 @@
 package br.com.ripplo.adapters.consumo.output.entity.mapper.impl;
 
-import br.com.ripplo.adapters.consumo.input.dto.request.RegistrarConsumoInputRequest;
-import br.com.ripplo.adapters.consumo.input.dto.response.RegistrarConsumoInputResponse;
+import br.com.ripplo.adapters.consumo.input.dto.request.cadastro.RegistrarConsumoInputRequest;
+import br.com.ripplo.adapters.consumo.input.dto.response.cadastro.RegistrarConsumoInputResponse;
+import br.com.ripplo.adapters.consumo.input.dto.response.historico.HistoricoConsumoInputResponse;
 import br.com.ripplo.adapters.consumo.output.entity.ConsumoEntity;
 import br.com.ripplo.domain.consumo.models.Consumo;
+import br.com.ripplo.domain.consumo.models.mock.ConsumoMock;
 import br.com.ripplo.domain.metadiaria.models.MetaDiaria;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -228,5 +230,71 @@ class ConsumoMapperImplTest {
 
         // Verificações
         assertNull(resultado, "Resultado deve ser nulo");
+    }
+
+    @Test
+    @DisplayName("Deve testar conversão para HistoricoResponse a partir do domínio com sucesso")
+    void deveTestarConversaoParaHistoricoResponseAPartirDoDominioComSucesso() {
+
+        // Dados de entrada
+        LocalDate dataAtual = LocalDate.now();
+
+        Consumo consumoMock1 =
+                ConsumoMock.builder()
+                        .comDataCustomizada(LocalDateTime.of(dataAtual.getYear(), dataAtual.getMonth(), dataAtual.getDayOfMonth(), 0, 0))
+                        .build();
+
+        Consumo consumoMock2 =
+                ConsumoMock.builder()
+                        .comDataCustomizada(LocalDateTime.of(dataAtual.getYear(), dataAtual.getMonth(), dataAtual.getDayOfMonth(), 0, 0).plusDays(1L))
+                        .build();
+
+        Consumo consumoMock3 =
+                ConsumoMock.builder()
+                        .comDataCustomizada(LocalDateTime.of(dataAtual.getYear(), dataAtual.getMonth(), dataAtual.getDayOfMonth(), 0, 0).plusDays(2L))
+                        .build();
+
+        Consumo consumoMock4 =
+                ConsumoMock.builder()
+                        .comDataCustomizada(LocalDateTime.of(dataAtual.getYear(), dataAtual.getMonth(), dataAtual.getDayOfMonth(), 0, 0).plusDays(5L))
+                        .build();
+
+        List<Consumo> consumosMock = List.of(consumoMock3, consumoMock1, consumoMock4, consumoMock2);
+
+        // Ação
+        HistoricoConsumoInputResponse historicoConsumoInputResponse = mapper.toHistoricoConsumoInputResponseFromDomain(consumosMock);
+
+        // Verificações
+        assertNotNull(historicoConsumoInputResponse);
+        assertNotNull(historicoConsumoInputResponse.consumos());
+        assertEquals(4, historicoConsumoInputResponse.consumos().size());
+
+        assertEquals(
+                LocalDateTime.of(dataAtual.getYear(), dataAtual.getMonth(), dataAtual.getDayOfMonth(), 0, 0).plusDays(2L).toString(),
+                historicoConsumoInputResponse.consumos().get(0).dataHoraConsumo()
+        );
+
+        assertEquals(
+                LocalDateTime.of(dataAtual.getYear(), dataAtual.getMonth(), dataAtual.getDayOfMonth(), 0, 0).toString(),
+                historicoConsumoInputResponse.consumos().get(1).dataHoraConsumo()
+        );
+    }
+
+    @Test
+    @DisplayName("Deve testar conversão para HistoricoResponse a partir do domínio com parâmetro nulo")
+    void deveTestarConversaoParaHistoricoResponseAPartirDoDominioComParametroNulo() {
+
+        // Dados de entrada
+        HistoricoConsumoInputResponse historicoConsumoInputResponseEsperado =
+                new HistoricoConsumoInputResponse(
+                        0,
+                        List.of()
+                );
+
+        // Ação
+        HistoricoConsumoInputResponse historicoConsumoInputResponse = mapper.toHistoricoConsumoInputResponseFromDomain(null);
+
+        // Verificações
+        assertEquals(historicoConsumoInputResponseEsperado, historicoConsumoInputResponse);
     }
 }

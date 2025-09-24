@@ -1,9 +1,9 @@
 package br.com.ripplo.adapters.consumo.input;
 
-import br.com.ripplo.adapters.consumo.input.dto.request.RegistrarConsumoInputRequest;
-import br.com.ripplo.adapters.consumo.input.dto.request.mock.RegistrarConsumoInputRequestMock;
-import br.com.ripplo.adapters.consumo.input.dto.response.RegistrarConsumoInputResponse;
-import br.com.ripplo.adapters.consumo.input.dto.response.mock.RegistrarConsumoInputResponseMock;
+import br.com.ripplo.adapters.consumo.input.dto.request.cadastro.RegistrarConsumoInputRequest;
+import br.com.ripplo.adapters.consumo.input.dto.request.cadastro.mock.RegistrarConsumoInputRequestMock;
+import br.com.ripplo.adapters.consumo.input.dto.response.cadastro.RegistrarConsumoInputResponse;
+import br.com.ripplo.adapters.consumo.input.dto.response.cadastro.mock.RegistrarConsumoInputResponseMock;
 import br.com.ripplo.domain.consumo.usecases.RegistrarConsumoUseCase;
 import br.com.ripplo.infrastructure.security.user.models.LoginUser;
 import br.com.ripplo.intrastructure.security.user.models.mock.LoginUserMock;
@@ -25,7 +25,7 @@ import static org.mockito.Mockito.when;
 class ConsumoInputAdapterTest {
 
     @InjectMocks
-    RegistrarConsumoInputAdapter registrarConsumoInputAdapter;
+    ConsumoInputAdapter registrarConsumoInputAdapter;
 
     @Mock
     RegistrarConsumoUseCase registrarConsumoUseCase;

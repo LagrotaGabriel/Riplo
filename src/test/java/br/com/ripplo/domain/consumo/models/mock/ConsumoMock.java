@@ -26,6 +26,18 @@ public class ConsumoMock {
         return builder;
     }
 
+    public ConsumoMock comDataCustomizada(LocalDateTime dataHoraCadastro) {
+
+        this.consumo =
+                new Consumo(
+                        this.consumo.getId(),
+                        dataHoraCadastro,
+                        this.consumo.getQuantidadeConsumida()
+                );
+
+        return this;
+    }
+
     public Consumo build() {
         return consumo;
     }
