@@ -27,6 +27,19 @@ public class MetaDiariaMock {
         return builder;
     }
 
+    public MetaDiariaMock comDataCustomizada(LocalDate data) {
+
+        this.metaDiaria = new MetaDiaria(
+                this.metaDiaria.getId(),
+                data,
+                this.metaDiaria.getQuantidadeAlvo(),
+                this.metaDiaria.getQuantidadeAtual(),
+                this.metaDiaria.getConsumos()
+        );
+
+        return this;
+    }
+
     public MetaDiaria build() {
         return this.metaDiaria;
     }

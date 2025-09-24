@@ -1,9 +1,9 @@
 package br.com.ripplo.domain.consumo.usecases.impl;
 
-import br.com.ripplo.adapters.consumo.input.dto.request.RegistrarConsumoInputRequest;
-import br.com.ripplo.adapters.consumo.input.dto.request.mock.RegistrarConsumoInputRequestMock;
-import br.com.ripplo.adapters.consumo.input.dto.response.RegistrarConsumoInputResponse;
-import br.com.ripplo.adapters.consumo.input.dto.response.mock.RegistrarConsumoInputResponseMock;
+import br.com.ripplo.adapters.consumo.input.dto.request.cadastro.RegistrarConsumoInputRequest;
+import br.com.ripplo.adapters.consumo.input.dto.request.cadastro.mock.RegistrarConsumoInputRequestMock;
+import br.com.ripplo.adapters.consumo.input.dto.response.cadastro.RegistrarConsumoInputResponse;
+import br.com.ripplo.adapters.consumo.input.dto.response.cadastro.mock.RegistrarConsumoInputResponseMock;
 import br.com.ripplo.adapters.consumo.output.entity.mapper.ConsumoMapper;
 import br.com.ripplo.domain.consumo.models.Consumo;
 import br.com.ripplo.domain.consumo.models.mock.ConsumoMock;
@@ -25,7 +25,7 @@ import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("Use Case: RegistrarConsumo")
-class ConsumoUseCaseImplTest {
+class RegistrarConsumoUseCaseImplTest {
 
     @InjectMocks
     RegistrarConsumoUseCaseImpl registrarConsumoUseCase;

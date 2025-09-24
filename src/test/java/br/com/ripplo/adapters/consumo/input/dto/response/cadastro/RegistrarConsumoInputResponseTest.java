@@ -1,4 +1,4 @@
-package br.com.ripplo.adapters.consumo.input.dto.response;
+package br.com.ripplo.adapters.consumo.input.dto.response.cadastro;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @DisplayName("DTO: RegistrarConsumoInputResponse")
-public class ConsumoInputResponseTest {
+public class RegistrarConsumoInputResponseTest {
 
     @Test
     @DisplayName("Deve criar objeto com valores fornecidos")

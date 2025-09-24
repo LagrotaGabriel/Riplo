@@ -1,11 +1,14 @@
 package br.com.ripplo.domain.usuario.models.mock;
 
 import br.com.ripplo.adapters.usuario.output.entity.enums.StatusContaEnum;
+import br.com.ripplo.domain.metadiaria.models.mock.MetaDiariaMock;
 import br.com.ripplo.domain.usuario.models.PreferenciasUsuario;
 import br.com.ripplo.domain.usuario.models.Usuario;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 public class UsuarioMock {
@@ -65,6 +68,24 @@ public class UsuarioMock {
                 null,
                 AtivacaoCadastroMock.builder().semCadastroAtivo().build(),
                 this.usuario.getMetasDiarias(),
+                this.usuario.getConquistas()
+        );
+
+        return this;
+    }
+
+    public UsuarioMock comMetaDiariaComDataCustomizada(LocalDate data) {
+
+        this.usuario = new Usuario(
+                this.usuario.getId(),
+                this.usuario.getDataHoraCadastro(),
+                this.usuario.getNome(),
+                this.usuario.getEmail(),
+                this.usuario.getSenha(),
+                this.usuario.getStatusConta(),
+                this.usuario.getPreferencias(),
+                this.usuario.getAtivacaoCadastro(),
+                List.of(MetaDiariaMock.builder().comDataCustomizada(data).build()),
                 this.usuario.getConquistas()
         );
 

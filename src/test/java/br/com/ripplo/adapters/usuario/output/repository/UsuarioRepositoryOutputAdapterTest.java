@@ -1,5 +1,6 @@
 package br.com.ripplo.adapters.usuario.output.repository;
 
+import br.com.ripplo.adapters.consumo.output.entity.mapper.ConsumoMapper;
 import br.com.ripplo.adapters.usuario.output.entity.UsuarioEntity;
 import br.com.ripplo.adapters.usuario.output.entity.mapper.UsuarioMapper;
 import br.com.ripplo.adapters.usuario.output.repository.jpa.UsuarioJpaRepository;
@@ -21,12 +22,13 @@ class UsuarioRepositoryOutputAdapterTest {
     private UsuarioJpaRepository usuarioJpaRepository;
     private UsuarioMapper usuarioMapper;
     private UsuarioRepositoryOutputAdapter adapter;
+    private ConsumoMapper consumoMapper;
 
     @BeforeEach
     void setUp() {
         usuarioJpaRepository = mock(UsuarioJpaRepository.class);
         usuarioMapper = mock(UsuarioMapper.class);
-        adapter = new UsuarioRepositoryOutputAdapter(usuarioJpaRepository, usuarioMapper);
+        adapter = new UsuarioRepositoryOutputAdapter(usuarioJpaRepository, usuarioMapper, consumoMapper);
     }
 
     @Test
