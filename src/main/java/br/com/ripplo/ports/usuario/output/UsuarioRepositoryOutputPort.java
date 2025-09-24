@@ -1,6 +1,6 @@
 package br.com.ripplo.ports.usuario.output;
 
-import br.com.ripplo.adapters.consumo.input.dto.request.enums.FiltroHistoricoConsumoEnum;
+import br.com.ripplo.adapters.consumo.input.dto.request.historico.FiltroHistoricoConsumoEnum;
 import br.com.ripplo.domain.consumo.models.Consumo;
 import br.com.ripplo.domain.usuario.models.Usuario;
 

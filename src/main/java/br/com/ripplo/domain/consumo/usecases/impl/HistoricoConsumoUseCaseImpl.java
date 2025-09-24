@@ -1,7 +1,7 @@
 package br.com.ripplo.domain.consumo.usecases.impl;
 
-import br.com.ripplo.adapters.consumo.input.dto.request.enums.FiltroHistoricoConsumoEnum;
-import br.com.ripplo.adapters.consumo.input.dto.response.HistoricoConsumoInputResponse;
+import br.com.ripplo.adapters.consumo.input.dto.request.historico.FiltroHistoricoConsumoEnum;
+import br.com.ripplo.adapters.consumo.input.dto.response.historico.HistoricoConsumoInputResponse;
 import br.com.ripplo.adapters.consumo.output.entity.mapper.ConsumoMapper;
 import br.com.ripplo.domain.consumo.models.Consumo;
 import br.com.ripplo.domain.consumo.usecases.HistoricoConsumoUseCase;

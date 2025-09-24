@@ -1,6 +1,5 @@
 package br.com.ripplo.adapters.usuario.output.repository.jpa;
 
-import br.com.ripplo.adapters.consumo.input.dto.request.enums.FiltroHistoricoConsumoEnum;
 import br.com.ripplo.adapters.consumo.output.entity.ConsumoEntity;
 import br.com.ripplo.adapters.usuario.output.entity.UsuarioEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
