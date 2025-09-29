@@ -1,6 +1,7 @@
 package br.com.ripplo.infrastructure.security;
 
 import br.com.ripplo.infrastructure.security.jwt.JwtAuthenticationFilter;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -20,6 +21,9 @@ import java.util.List;
 
 @Configuration
 public class SecurityConfig {
+
+    @Value("${URL_FRONT}")
+    String urlFrontend;
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
@@ -56,10 +60,12 @@ public class SecurityConfig {
 
     @Bean
     public UrlBasedCorsConfigurationSource corsConfigurationSource() {
+
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowCredentials(true);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        config.addAllowedOrigin(urlFrontend);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
