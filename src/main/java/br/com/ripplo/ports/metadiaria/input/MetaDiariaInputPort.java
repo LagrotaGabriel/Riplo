@@ -7,11 +7,9 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-@RequestMapping("/api/v1/meta-diaria")
 public interface MetaDiariaInputPort {
 
-    @GetMapping
     ResponseEntity<MetaDiariaInputResponse> obtemMetaDiaria(
-            @AuthenticationPrincipal LoginUser loginUser
+            LoginUser loginUser
     );
 }

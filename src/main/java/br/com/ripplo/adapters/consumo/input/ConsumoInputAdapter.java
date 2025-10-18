@@ -8,11 +8,13 @@ import br.com.ripplo.domain.consumo.usecases.HistoricoConsumoUseCase;
 import br.com.ripplo.domain.consumo.usecases.RegistrarConsumoUseCase;
 import br.com.ripplo.infrastructure.security.user.models.LoginUser;
 import br.com.ripplo.ports.consumo.input.ConsumoInputPort;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
@@ -23,15 +25,19 @@ public class ConsumoInputAdapter implements ConsumoInputPort {
     private final HistoricoConsumoUseCase historicoConsumoUseCase;
 
     @Override
-    public ResponseEntity<HistoricoConsumoInputResponse> consultaHistoricoConsumo(LoginUser loginUser,
-                                                                                  FiltroHistoricoConsumoEnum filtroHistoricoConsumoEnum) {
+    @GetMapping
+    @PreAuthorize("hasAnyRole('ROLE_ATIVA')")
+    public ResponseEntity<HistoricoConsumoInputResponse> consultaHistoricoConsumo(@AuthenticationPrincipal LoginUser loginUser,
+                                                                                  @RequestParam(value = "filtro-busca", defaultValue = "DIA", required = false) FiltroHistoricoConsumoEnum filtroHistoricoConsumoEnum) {
 
         return ResponseEntity.ok().body(historicoConsumoUseCase.consultarHistoricoConsumo(loginUser, filtroHistoricoConsumoEnum));
     }
 
     @Override
-    public ResponseEntity<RegistrarConsumoInputResponse> cadastraRegistrarConsumo(LoginUser loginUser,
-                                                                                  RegistrarConsumoInputRequest registrarConsumoInputRequest) {
+    @PostMapping
+    @PreAuthorize("hasAnyRole('ROLE_ATIVA')")
+    public ResponseEntity<RegistrarConsumoInputResponse> cadastraRegistrarConsumo(@AuthenticationPrincipal LoginUser loginUser,
+                                                                                  @Valid @RequestBody RegistrarConsumoInputRequest registrarConsumoInputRequest) {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(registrarConsumoUseCase.registrarConsumo(loginUser, registrarConsumoInputRequest));
     }
