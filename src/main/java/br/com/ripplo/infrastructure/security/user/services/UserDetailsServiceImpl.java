@@ -36,7 +36,8 @@ public class UserDetailsServiceImpl implements UserDetailsService {
             return new LoginUser(
                     usuario.get().getId(),
                     usuario.get().getEmail(),
-                    usuario.get().getSenha()
+                    usuario.get().getSenha(),
+                    usuario.get().getStatusConta()
             );
         }
         throw new UsernameNotFoundException("User not found");
