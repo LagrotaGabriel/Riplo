@@ -5,6 +5,8 @@ import br.com.ripplo.adapters.usuario.output.entity.enums.AtividadeFisicaEnum;
 import br.com.ripplo.adapters.usuario.output.entity.enums.SexoEnum;
 import br.com.ripplo.adapters.usuario.output.entity.enums.UnidadeMedidaLiquidoEnum;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.UUID;
 
 public class PreferenciasUsuario {
@@ -67,6 +69,11 @@ public class PreferenciasUsuario {
         metaBase *= obtemFatorAjustePorIdade(this.idade);
         metaBase *= this.sexo.getFatorAjuste();
         metaBase *= this.atividadeFisica.getFatorAjuste();
+
+        metaBase =
+                BigDecimal.valueOf(metaBase)
+                        .setScale(2, RoundingMode.HALF_UP)
+                        .doubleValue();
 
         this.metaDiariaSugerida = metaBase;
     }
