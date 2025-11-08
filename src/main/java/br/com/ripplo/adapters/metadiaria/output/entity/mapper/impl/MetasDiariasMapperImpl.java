@@ -70,12 +70,14 @@ public class MetasDiariasMapperImpl implements MetasDiariasMapper {
 
         if (metaDiaria == null) return null;
 
-        Double percentualAtingido = (metaDiaria.getQuantidadeAtual() / metaDiaria.getQuantidadeAlvo()) * 100;
+        double percentualAtingido = (metaDiaria.getQuantidadeAtual() / metaDiaria.getQuantidadeAlvo()) * 100;
+        long percentualAtingidoSemCasasDecimais = Math.round(percentualAtingido);
+        double percentualFinal = Math.min(percentualAtingidoSemCasasDecimais, 100);
 
         return new MetaDiariaInputResponse(
                 metaDiaria.getQuantidadeAlvo(),
                 metaDiaria.getQuantidadeAtual(),
-                percentualAtingido
+                percentualFinal
         );
     }
 }
