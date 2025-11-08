@@ -15,6 +15,7 @@ public class RegistrarConsumoInputResponseMock {
 
         builder.registrarConsumoInputResponse =
                 new RegistrarConsumoInputResponse(
+                        280.0,
                         200.0,
                         800.0,
                         200.0,

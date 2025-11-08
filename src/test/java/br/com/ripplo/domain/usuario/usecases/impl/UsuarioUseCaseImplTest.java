@@ -58,7 +58,8 @@ class UsuarioUseCaseImplTest {
                 new LoginUser(
                         UUID.fromString("123e4567-e89b-12d3-a456-426614174000"),
                         "user@example.com",
-                        "123456"
+                        "123456",
+                        StatusContaEnum.VERIFICADA_SEM_PREENCHIMENTO_PREFERENCIAS
                 );
 
         primeiroAcessoRequest =

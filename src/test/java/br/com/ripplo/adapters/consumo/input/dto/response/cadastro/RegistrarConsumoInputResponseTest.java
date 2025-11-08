@@ -14,6 +14,7 @@ public class RegistrarConsumoInputResponseTest {
     void deveCriarObjetoComValoresFornecidos() {
 
         // Dados de entrada
+        Double metaDiaria = 80.0;
         Double quantidadeConsumidaAgoraEsperada = 200.0;
         Double quantidadeConsumidaNoDiaEsperada = 800.0;
         Double quantidadeRestanteEsperada = 200.0;
@@ -21,13 +22,15 @@ public class RegistrarConsumoInputResponseTest {
         Boolean atingiuMetaDiariaEsperada = true;
 
         // Ação
-        RegistrarConsumoInputResponse response = new RegistrarConsumoInputResponse(
-                quantidadeConsumidaAgoraEsperada,
-                quantidadeConsumidaNoDiaEsperada,
-                quantidadeRestanteEsperada,
-                porcentagemConsumidaEsperada,
-                atingiuMetaDiariaEsperada
-        );
+        RegistrarConsumoInputResponse response =
+                new RegistrarConsumoInputResponse(
+                        metaDiaria,
+                        quantidadeConsumidaAgoraEsperada,
+                        quantidadeConsumidaNoDiaEsperada,
+                        quantidadeRestanteEsperada,
+                        porcentagemConsumidaEsperada,
+                        atingiuMetaDiariaEsperada
+                );
 
         // Verificações
         assertNotNull(response, "Objeto não deve ser nulo");
