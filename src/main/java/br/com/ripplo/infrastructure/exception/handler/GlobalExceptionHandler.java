@@ -8,6 +8,7 @@ import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authorization.AuthorizationDeniedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -155,5 +156,22 @@ public class GlobalExceptionHandler {
             errors.put(fieldName, errorMessage);
         }
         return new ResponseEntity<>(errors, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(AuthorizationDeniedException.class)
+    public ResponseEntity<ErroApi> handleAuthorizationDeniedException(HttpServletRequest req,
+                                                                     AuthorizationDeniedException forbidden) {
+
+        HttpStatus statusHttp = HttpStatus.FORBIDDEN;
+
+        ErroApi erroApi =
+                ErroApi.builder()
+                        .dataHora(LocalDateTime.now().toString())
+                        .statusHttp(statusHttp)
+                        .mensagemErro("Acesso não liberado para este recurso. Verifique suas permissões e tente novamente.")
+                        .caminhoApi(req.getRequestURI())
+                        .build();
+
+        return ResponseEntity.status(statusHttp).body(erroApi);
     }
 }

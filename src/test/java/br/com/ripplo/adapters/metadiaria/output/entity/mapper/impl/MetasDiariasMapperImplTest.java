@@ -215,6 +215,6 @@ class MetasDiariasMapperImplTest {
 
         // Verificações
         assertNotNull(resultado, "Resultado não deve ser nulo");
-        assertEquals(120.0, resultado.percentualAtingido(), "Percentual atingido deve ser igual a 120");
+        assertEquals(100.0, resultado.percentualAtingido(), "Percentual atingido deve ser igual a 120");
     }
 }

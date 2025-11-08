@@ -1,5 +1,6 @@
 package br.com.ripplo.infrastructure.security.user.models;
 
+import br.com.ripplo.adapters.usuario.output.entity.enums.StatusContaEnum;
 import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -25,14 +26,19 @@ public class LoginUser implements UserDetails {
 
     private final Collection<? extends GrantedAuthority> authorities;
 
-    public LoginUser(UUID id, String email, String password) {
+    public LoginUser(UUID id, String email, String password, StatusContaEnum statusConta) {
         super();
         this.id = id;
         this.email = email;
         this.password = password;
 
         List<String> roles = new ArrayList<>();
-        roles.add("CUSTOMER");
+
+        if (StatusContaEnum.ATIVA.equals(statusConta)) {
+            roles.add("ROLE_ATIVA");
+        } else if (StatusContaEnum.VERIFICADA_SEM_PREENCHIMENTO_PREFERENCIAS.equals(statusConta)) {
+            roles.add("ROLE_VERIFICADA_SEM_PREENCHIMENTO_PREFERENCIAS");
+        }
 
         this.authorities = roles.stream().map(SimpleGrantedAuthority::new).collect(Collectors.toSet());
     }
