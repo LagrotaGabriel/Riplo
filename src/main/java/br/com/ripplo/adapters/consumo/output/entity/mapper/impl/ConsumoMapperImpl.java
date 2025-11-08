@@ -91,6 +91,7 @@ public class ConsumoMapperImpl implements ConsumoMapper {
                         : ((metaDiaria.getQuantidadeAtual() / metaDiaria.getQuantidadeAlvo()) * 100);
 
         return new RegistrarConsumoInputResponse(
+                metaDiaria.getQuantidadeAlvo(),
                 consumo.getQuantidadeConsumida(),
                 metaDiaria.getQuantidadeAtual(),
                 quantidadeRestante,
